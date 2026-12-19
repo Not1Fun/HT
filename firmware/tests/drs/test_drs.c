@@ -30,8 +30,19 @@ int main(void) {
     assert(drs_request(0x83,DRS_FAULT,NULL)<0);
     struct drs_snapshot s={.valid=true,.time_ms=100,.system=32};
     assert(drs_battery_state(&s,100)==DRS_BATTERY_PRESENT);
-    s.charge=1u<<11;assert(drs_battery_state(&s,100)==DRS_BATTERY_ALARM);
-    s.charge=1u<<15;assert(drs_battery_state(&s,100)==DRS_BATTERY_ALARM);
+    /* 真实线序：高字节 04 是 NTCER，低字节 04 仅表示 CV 充电。 */
+    uint8_t reply[]={0x83,3,2,0x04,0x00,0,0};
+    uint16_t charge;
+    crc(reply,sizeof(reply));
+    assert(drs_reply(0x83,DRS_CHARGE,reply,sizeof(reply),&charge)==1);
+    drs_store(&s,DRS_CHARGE,charge);
+    assert(drs_battery_state(&s,100)==DRS_BATTERY_ALARM);
+    for(unsigned int bit=11;bit<16;++bit) {
+        s.charge=(uint16_t)(1u<<bit);
+        assert(drs_battery_state(&s,100)==DRS_BATTERY_ALARM);
+    }
+    s.charge=0x0004;assert(drs_battery_state(&s,100)==DRS_BATTERY_PRESENT);
+    s.charge=0x0080;assert(drs_battery_state(&s,100)==DRS_BATTERY_PRESENT);
     s.charge=0;assert(drs_battery_state(&s,2099)==DRS_BATTERY_PRESENT);
     assert(drs_battery_state(&s,2100)==DRS_BATTERY_UNKNOWN && drs_battery_state(&s,99)==DRS_BATTERY_UNKNOWN);
     s.system=0;assert(drs_battery_state(&s,100)==DRS_BATTERY_UNKNOWN);

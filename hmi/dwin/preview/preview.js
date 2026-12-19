@@ -132,10 +132,10 @@
       ntc1:temperatureText(250,online),ntc2:temperatureText(314,online&&!state.temperatureInvalid),
       ntc3:temperatureText(-52,online)};
     Object.assign(texts,{
-      debug_relay:relayNames[debug.field===0?debug.draft:debug.choice[0]],
+      debug_relay:debug.coils&&debug.field===0&&!debug.draft?"OFF?":relayNames[debug.field===0?debug.draft:debug.choice[0]],
       debug_frequency:String(frequencies[debug.field===1?debug.draft:debug.choice[1]]/1000),
       debug_amplitude:String(amplitudes[debug.field===2?debug.draft:debug.choice[2]]),
-      debug_wave:debug.wave?"ON":debug.field===3&&debug.draft?"START?":"OFF",
+      debug_wave:debug.wave?"ON":debug.field===3&&debug.draft&&debugAllowed()?"START?":"OFF",
       debug_coils:debug.coils.toString(2).padStart(8,"0"),
       debug_seconds:String(Math.max(0,Math.ceil((debug.until-performance.now())/1000))),
       debug_voltage:"--",debug_current:"--"
@@ -234,7 +234,7 @@
     if(state.page===0) {announce("在设置页旋转选择挡位，在日志页旋转翻看记录。");return;}
     if(state.page>=3) {
       const count=debug.field===0?9:debug.field===3?2:debug.field===2&&state.page===4?amplitudes.length:4;
-      debug.draft=debug.field===3?Math.max(0,Math.min(1,debug.draft+delta)):(debug.draft+delta+count)%count;
+      debug.draft=debug.field===3?(debugAllowed()?Math.max(0,Math.min(1,debug.draft+delta)):0):(debug.draft+delta+count)%count;
       announce("待确认；按 OK / 下压执行，左右切页停止。");
     } else if(state.page===2) moveLog(delta);
     else {

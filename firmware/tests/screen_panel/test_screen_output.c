@@ -27,6 +27,7 @@ int output_debug(uint8_t relay, uint32_t frequency, uint16_t mvpp, bool wave)
 { debug_frequency=frequency; debug_mvpp=mvpp; ++debug_starts; debug_relay=relay; debug_wave=wave; return 0; }
 #endif
 static char current[VIEW_TEXT_BYTES], voltage[VIEW_TEXT_BYTES];
+static char wave_text[VIEW_TEXT_BYTES], relay_text[VIEW_TEXT_BYTES];
 
 int64_t k_uptime_get(void) { return clock_ms; }
 void k_msleep(int ms) { clock_ms += ms; }
@@ -73,7 +74,8 @@ static int capture(void *ctx, const uint8_t *data, size_t length)
     struct dgus_frame frame;
     (void)ctx;
     assert(dgus_decode(DGUS_CRC_NONE, data, length, &frame) == 0);
-    char *text = frame.vp == 0x1100 ? current : frame.vp == 0x1110 ? voltage : NULL;
+    char *text = frame.vp == 0x1100 ? current : frame.vp == 0x1110 ? voltage :
+        frame.vp == 0x1330 ? wave_text : frame.vp == 0x1300 ? relay_text : NULL;
     if (text) {
         assert(frame.count == VIEW_TEXT_BYTES / 2);
         for (size_t i = 0; i < frame.count; ++i) {
@@ -143,14 +145,28 @@ static void battery_source(void)
 static void drs_display(void)
 {
     struct service s=setup();
+    update_digital(&s,0);
+    assert(event_log_count(&s.log)==0);
     supply=(struct drs_snapshot){.valid=true,.time_ms=clock_ms,.system=32};
-    assert(render(&s,"1.250","12.340").battery==VIEW_POWER_NORMAL);
+    update_digital(&s,0);
+    struct view_snapshot v=render(&s,"1.250","12.340");
+    assert(v.battery==VIEW_POWER_NORMAL && v.log_count==1 && v.logs[0].kind==EVENT_BATTERY_OK);
     supply.charge=1u<<11;
-    assert(render(&s,"1.250","12.340").battery==VIEW_POWER_ALARM);
+    update_digital(&s,0);
+    update_digital(&s,0);
+    v=render(&s,"1.250","12.340");
+    assert(v.battery==VIEW_POWER_ALARM && v.log_count==2 && v.logs[0].kind==EVENT_BATTERY_ALARM);
     supply.valid=false;
+    update_digital(&s,0);
     assert(render(&s,"1.250","12.340").battery==VIEW_POWER_UNKNOWN);
-    supply.valid=true;supply.time_ms=clock_ms-2000;
+    supply.valid=true;supply.charge=0;supply.time_ms=clock_ms-2000;
+    update_digital(&s,0);
     assert(render(&s,"1.250","12.340").battery==VIEW_POWER_UNKNOWN);
+    assert(event_log_count(&s.log)==2);
+    supply.time_ms=clock_ms;
+    update_digital(&s,0);
+    v=render(&s,"1.250","12.340");
+    assert(v.battery==VIEW_POWER_NORMAL && v.log_count==3 && v.logs[0].kind==EVENT_BATTERY_OK);
     assert(!starts);
 }
 #endif
@@ -196,13 +212,45 @@ static void output_states(void)
 }
 
 
-static void press(struct service *s, enum panel_key key)
+static void press_mask(struct service *s, uint8_t mask)
 {
     assert(update_keys(s,0x3f,clock_ms)==0); clock_ms+=30;
     assert(update_keys(s,0x3f,clock_ms)==0); clock_ms+=30;
-    uint8_t raw=(uint8_t)(0x3f & ~BIT(key));
+    uint8_t raw=(uint8_t)(0x3f & ~mask);
     assert(update_keys(s,raw,clock_ms)==0); clock_ms+=30;
     assert(update_keys(s,raw,clock_ms)==0); clock_ms+=30;
+}
+
+static void press(struct service *s, enum panel_key key) { press_mask(s, BIT(key)); }
+
+static void simultaneous_stop(void)
+{
+    struct service s=setup();
+    measured.available=measured.active=measured.running=true;
+    s.panel.apparent_mva=1000;update_output(&s,true);
+    press(&s,PANEL_KEY_RIGHT);
+    for(int i=0;i<4;++i)press(&s,PANEL_KEY_DOWN);
+    assert(s.panel.field==PANEL_OUTPUT && s.panel.output_running);
+    press_mask(&s,BIT(PANEL_KEY_LEFT)|BIT(PANEL_KEY_OK));
+    assert(stops==1 && starts==0 && s.panel.page==PANEL_PAGE_SETTINGS);
+    press_mask(&s,BIT(PANEL_KEY_RIGHT)|BIT(PANEL_KEY_ENCODER));
+    assert(stops==2 && starts==0 && s.panel.page==PANEL_PAGE_SETTINGS);
+}
+
+static void idle_protection(void)
+{
+    struct service s=setup();
+    update_digital(&s,BIT(BOARD_OC));
+    struct view_snapshot v=render(&s,"--","--");
+    assert(v.state==VIEW_FAULT && v.output==VIEW_OUTPUT_FAULT && v.reason==OUTPUT_REASON_OC);
+    update_digital(&s,0);
+    measured.clear_needed=true;
+    measured.blocked=OUTPUT_REASON_BIT(OUTPUT_REASON_OV);
+    v=render(&s,"--","--");
+    assert(v.state==VIEW_FAULT && v.output==VIEW_OUTPUT_FAULT && v.reason==OUTPUT_REASON_OV);
+    measured.clear_needed=false;measured.blocked=0;
+    v=render(&s,"1.250","12.340");
+    assert(v.state==VIEW_STANDBY && v.reason==OUTPUT_REASON_NONE);
 }
 #if defined(CONFIG_HT_OUTPUT_BENCH)
 static void debug_keys(void)
@@ -247,10 +295,63 @@ static void dac_keys(void)
     measured.debug.seconds=8; update_output(&s,true); snapshot(&s,&v);
     assert(v.debug.state==2 && v.debug.seconds==8 && v.debug.relay==0);
     press(&s,PANEL_KEY_OK); assert(stops==2 && debug_starts==1);
-    measured.debug.dac_available=false; snapshot(&s,&v); assert(v.debug.state==3);
+    measured.debug.dac_available=false; snapshot(&s,&v); assert(v.debug.state==2);
+    measured.debug.wave=measured.debug.trial=measured.debug.busy=false;
+    snapshot(&s,&v); assert(v.debug.state==3);
     measured.fault=true; snapshot(&s,&v); assert(v.debug.state==4);
     press(&s,PANEL_KEY_RIGHT); assert(stops==3 && s.panel.page==PANEL_PAGE_STATUS);
     assert(s.panel.debug.choice[0]==0);
+}
+
+static void live_debug_status(void)
+{
+    struct service s=setup();s.panel.debug_enabled=true;measured.available=true;
+    press(&s,PANEL_KEY_LEFT);press(&s,PANEL_KEY_LEFT);
+    assert(panel_rotate(&s.panel,2)==0);press(&s,PANEL_KEY_ENCODER);
+    for(int i=0;i<3;++i)press(&s,PANEL_KEY_DOWN);
+    assert(panel_rotate(&s.panel,1)==0);press(&s,PANEL_KEY_OK);
+    assert(debug_starts==2 && debug_relay==2 && debug_wave);
+    measured.debug.trial=measured.debug.busy=measured.debug.wave=true;
+    measured.debug.coils=2;measured.debug.seconds=9;
+    measured.debug.blocked=OUTPUT_REASON_BIT(OUTPUT_REASON_RELAYS);
+    update_output(&s,true);
+    for(int i=0;i<3;++i)press(&s,PANEL_KEY_UP);
+    assert(panel_rotate(&s.panel,-2)==0);update_output(&s,true);
+    measured.signal.reading.time_ms=clock_ms;
+    struct view_snapshot v=render(&s,"1.250","12.340");
+    assert(v.debug.relay==0 && v.debug.coils==2 && stops==2);
+    assert(!strcmp(relay_text,"OFF?"));
+    assert(v.debug.state==2 && !strcmp(wave_text,"ON") && v.reason==OUTPUT_REASON_NONE);
+    for(int i=0;i<3;++i)press(&s,PANEL_KEY_DOWN);
+    press_mask(&s,BIT(PANEL_KEY_UP)|BIT(PANEL_KEY_ENCODER));
+    assert(stops==3 && debug_starts==2 && s.panel.debug.field==3);
+}
+
+static void trial_rearm(void)
+{
+    for(int dac=0;dac<2;++dac) {
+        struct service s=setup();s.panel.debug_enabled=true;
+        measured.available=measured.debug.dac_available=true;
+        press(&s,PANEL_KEY_LEFT);
+        if(!dac) {
+            press(&s,PANEL_KEY_LEFT);panel_rotate(&s.panel,2);press(&s,PANEL_KEY_OK);
+            measured.debug.dac_available=false;
+        }
+        while(s.panel.debug.field<3)press(&s,PANEL_KEY_DOWN);
+        assert(panel_rotate(&s.panel,1)==0);update_output(&s,true);
+        assert(s.panel.debug.draft==1);
+        measured.available=measured.debug.dac_available=false;
+        measured.blocked=measured.debug.blocked=OUTPUT_REASON_BIT(OUTPUT_REASON_DOOR);
+        s.raw_panel|=BIT(7);update_output(&s,true);
+        s.raw_panel&=~BIT(7);measured.available=true;measured.debug.dac_available=dac;
+        measured.blocked=measured.debug.blocked=0;update_output(&s,true);
+        struct view_snapshot v;snapshot(&s,&v);
+        assert(!v.debug.pending && s.panel.debug.draft==0);
+        unsigned int before=debug_starts;
+        press(&s,PANEL_KEY_OK);assert(debug_starts==before);
+        assert(panel_rotate(&s.panel,1)==0);press(&s,PANEL_KEY_OK);
+        assert(debug_starts==before+1 && debug_wave && debug_relay==(dac?0:2));
+    }
 }
 
 #endif
@@ -367,6 +468,8 @@ int main(int argc, char **argv)
 #endif
     if (!strcmp(argv[1], "battery_source")) { battery_source(); return 0; }
     if (!strcmp(argv[1], "current_mode")) { current_mode(); return 0; }
+    if (!strcmp(argv[1], "simultaneous_stop")) { simultaneous_stop(); return 0; }
+    if (!strcmp(argv[1], "idle_protection")) { idle_protection(); return 0; }
     if (!strcmp(argv[1], "automatic_selection")) { automatic_selection(); return 0; }
     if (!strcmp(argv[1], "clear_controls")) { clear_controls(); return 0; }
     if (!strcmp(argv[1], "manual_selection")) { manual_selection(); return 0; }
@@ -377,6 +480,8 @@ int main(int argc, char **argv)
 #if defined(CONFIG_HT_OUTPUT_BENCH)
     else if (!strcmp(argv[1], "debug_keys")) debug_keys();
     else if (!strcmp(argv[1], "dac_keys")) dac_keys();
+    else if (!strcmp(argv[1], "live_debug_status")) live_debug_status();
+    else if (!strcmp(argv[1], "trial_rearm")) trial_rearm();
 #endif
     else assert(!"Unknown test");
     printf("PASS %s\n", argv[1]);

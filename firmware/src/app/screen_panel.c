@@ -95,6 +95,9 @@ struct service {
 	bool digital_valid;
 	uint32_t digital;
 	uint8_t raw_panel;
+#if defined(CONFIG_HT_DRS)
+	enum drs_battery last_battery;
+#endif
 #if defined(CONFIG_HT_OUTPUT)
 	uint8_t matched_range;
 	bool match_seen;
@@ -182,10 +185,18 @@ static void update_output(struct service *service, bool io_ok)
 		service->match_seen = true;
 	}
 #if defined(CONFIG_HT_OUTPUT_BENCH)
-    if (service->panel.debug.wave != value.debug.trial && service->panel.debug.field == 3)
-        service->panel.debug.draft = value.debug.trial ? 1 : 0;
-    service->panel.debug.busy = value.debug.busy;
-    service->panel.debug.wave = value.debug.trial;
+	struct panel *panel = &service->panel;
+	bool dac = panel->page == PANEL_PAGE_DAC || panel->debug.choice[0] == 0;
+	bool available = dac ? value.debug.dac_available : value.available;
+	if (panel->debug.field == 3 && !value.debug.trial &&
+	    (panel->debug.wave || !available || panel->clear_needed || !io_ok ||
+	     !service->link.connected || !service->digital_valid || !panel->enabled || panel->fault)) {
+		panel->debug.draft = panel->debug.choice[3] = 0;
+	} else if (panel->debug.field == 3 && !panel->debug.wave && value.debug.trial) {
+		panel->debug.draft = 1;
+	}
+	panel->debug.busy = value.debug.busy;
+	panel->debug.wave = value.debug.trial;
 #endif
 	(void)panel_set_output_state(&service->panel, value.running || value.switching,
 		value.available && (service->panel.mode == PANEL_CC ? service->panel.current_ma : service->panel.apparent_mva) > 0);
@@ -245,6 +256,15 @@ static void record_event(struct service *service, enum event_kind kind, int32_t 
 	scroll_log(service, service->log_offset != 0 ? 1 : 0);
 }
 
+#if defined(CONFIG_HT_DRS)
+static enum drs_battery read_battery(void)
+{
+	struct drs_snapshot supply;
+	drs_io_snapshot(&supply);
+	return drs_battery_state(&supply, k_uptime_get());
+}
+#endif
+
 static void update_digital(struct service *service, uint32_t state)
 {
 	const enum board_input pins[] = {BOARD_BAT, BOARD_OC, BOARD_OV};
@@ -259,6 +279,14 @@ static void update_digital(struct service *service, uint32_t state)
 			record_event(service, on ? active[i] : inactive[i], 0);
 		}
 	}
+#if defined(CONFIG_HT_DRS)
+	/* 暂时离线只显示未知，不能把通信丢失记为电池故障或恢复。 */
+	enum drs_battery battery = read_battery();
+	if (battery != DRS_BATTERY_UNKNOWN && battery != service->last_battery) {
+		record_event(service, battery == DRS_BATTERY_ALARM ? EVENT_BATTERY_ALARM : EVENT_BATTERY_OK, 0);
+		service->last_battery = battery;
+	}
+#endif
 	service->digital = state;
 	service->digital_valid = true;
 }
@@ -438,7 +466,16 @@ static int update_keys(struct service *service, uint8_t raw, int64_t now)
 			events |= bit;
 		}
 	}
-	/* 同轮状态页的停止键先于导航与确认；请求队列拒绝越过STOP的新启动。 */
+	/* 先按本轮输入前的页面判定停止，避免导航抢先改变确认键的含义。 */
+	const struct panel *panel = &service->panel;
+	bool stop_field = (panel->page == PANEL_PAGE_SETTINGS && panel->field == PANEL_OUTPUT &&
+			   panel->output_running) ||
+			  (panel->page >= PANEL_PAGE_DEBUG && panel->debug.field == 3 &&
+			   panel->debug.wave);
+	if (stop_field && (events & (BIT(PANEL_KEY_OK) | BIT(PANEL_KEY_ENCODER)))) {
+		request_stop();
+		return 0;
+	}
 	if (service->panel.page == PANEL_PAGE_STATUS && (events & BIT(PANEL_KEY_DOWN))) {
 		request_stop();
 		stopping = true;
@@ -693,9 +730,7 @@ static void snapshot(const struct service *service, struct view_snapshot *out)
 		.editing = panel_draft_changed(panel), .fresh = true,
 	};
 #if defined(CONFIG_HT_DRS)
-	struct drs_snapshot supply;
-	drs_io_snapshot(&supply);
-	enum drs_battery battery = drs_battery_state(&supply, k_uptime_get());
+	enum drs_battery battery = read_battery();
 	out->battery = battery == DRS_BATTERY_UNKNOWN ? VIEW_POWER_UNKNOWN :
 		battery == DRS_BATTERY_ALARM ? VIEW_POWER_ALARM : VIEW_POWER_NORMAL;
 #endif
@@ -747,8 +782,9 @@ static void snapshot(const struct service *service, struct view_snapshot *out)
 #if defined(CONFIG_HT_OUTPUT)
 	struct output_snapshot value;
 	output_snapshot(&value);
-	out->state = value.fault ? VIEW_FAULT : value.switching ? VIEW_SWITCHING : value.running ? VIEW_RUNNING : VIEW_STANDBY;
-	out->output = value.clearing ? VIEW_OUTPUT_CLEARING : value.clear_needed || value.fault ? VIEW_OUTPUT_FAULT :
+	fault = fault || value.fault || value.clear_needed;
+	out->state = fault ? VIEW_FAULT : value.switching ? VIEW_SWITCHING : value.running ? VIEW_RUNNING : VIEW_STANDBY;
+	out->output = value.clearing ? VIEW_OUTPUT_CLEARING : fault ? VIEW_OUTPUT_FAULT :
         value.running || value.switching ? VIEW_OUTPUT_RUNNING :
 		!panel->output_available ? VIEW_OUTPUT_UNAVAILABLE :
 		panel->field == PANEL_OUTPUT && panel->draft_index ? VIEW_OUTPUT_ARMED : VIEW_OUTPUT_OFF;
@@ -769,14 +805,17 @@ static void snapshot(const struct service *service, struct view_snapshot *out)
     out->debug.coils = value.debug.coils;
     out->debug.seconds = value.debug.seconds;
     bool available = out->debug.relay == 0 ? value.debug.dac_available : value.available;
-    out->debug.state = value.clearing ? 5 : value.clear_needed || value.fault ? 4 : !available ? 3 : value.debug.wave ? 2 : value.debug.busy ? 1 : 0;
+    out->debug.state = value.clearing ? 5 : fault ? 4 : value.debug.wave ? 2 : value.debug.busy ? 1 : !available ? 3 : 0;
     out->debug.starting = value.debug.trial && !value.debug.wave;
-    out->debug.pending = panel->debug.field == 3 && panel->debug.draft && !value.debug.trial;
+    out->debug.pending = panel->debug.field == 3 && panel->debug.draft && !value.debug.trial && available && !fault;
 #endif
     uint32_t blocked = value.blocked;
 #if defined(CONFIG_HT_OUTPUT_BENCH)
-    if (panel->page >= PANEL_PAGE_DEBUG && out->debug.relay == 0) blocked = value.debug.blocked;
+    if (panel->page >= PANEL_PAGE_DEBUG && (value.debug.busy ? !value.debug.coils : !out->debug.relay))
+        blocked = value.debug.blocked;
 #endif
+    if (service->digital & BIT(BOARD_OC)) blocked |= OUTPUT_REASON_BIT(OUTPUT_REASON_OC);
+    if (service->digital & BIT(BOARD_OV)) blocked |= OUTPUT_REASON_BIT(OUTPUT_REASON_OV);
     if (!value.ready) blocked |= OUTPUT_REASON_BIT(OUTPUT_REASON_INIT);
     if (panel->page == PANEL_PAGE_SETTINGS && (panel->mode == PANEL_CC ? panel->current_ma : panel->apparent_mva) == 0)
         blocked |= OUTPUT_REASON_BIT(OUTPUT_REASON_TARGET);

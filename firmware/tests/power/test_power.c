@@ -416,6 +416,109 @@ static void constant_current(void)
         assert(p.state==POWER_IDLE && !hw.amp && !p.output);
     }
 }
+static void low_current(void)
+{
+    const double loads[]={1,3,10,30,100,300,1000};
+    delayed=true;
+    for(int automatic=0;automatic<2;++automatic) for(uint8_t i=0;i<7;++i) {
+        for(unsigned int ma=10;ma<=100;ma*=10) {
+            struct power p=initialized();
+            assert(power_start_current(&p,automatic?POWER_RANGE_AUTO:i,2000,ma,0)==0);
+            for(int n=0;n<300;++n) {
+                plant_tick(&p,loads[i]);
+                assert(p.state!=POWER_FAULT && p.last_reading.current_ma<=ma*105/100+1);
+            }
+            assert(p.state==POWER_RUNNING && p.range==i && !p.matching);
+            assert(fabs((double)p.last_reading.current_ma-ma)<=2);
+        }
+    }
+}
+static void low_current_noise(void)
+{
+    const double loads[]={1,3,10,30,100,300,1000};
+    delayed=quantized=true;noise_mv=220;noise_ma=5;
+    for(uint8_t i=0;i<7;++i) {
+        struct power p=initialized();
+        assert(power_start_current(&p,POWER_RANGE_AUTO,2000,100,0)==0);
+        for(int n=0;n<300 && p.state!=POWER_FAULT;++n)plant_tick(&p,loads[i]);
+        if(i<2) {
+            assert(p.error==POWER_ERROR_FEEDBACK && !hw.amp && !p.output);
+        } else {
+            assert(p.state==POWER_RUNNING && p.range==i && !p.matching);
+            assert(p.last_reading.current_ma>=97 && p.last_reading.current_ma<=103);
+        }
+    }
+    struct power p=initialized();
+    assert(power_start_current(&p,6,2000,10,0)==0);
+    for(int n=0;n<20 && p.state!=POWER_FAULT;++n) {
+        plant_tick(&p,1000);assert(hw.amp==0);
+    }
+    assert(p.error==POWER_ERROR_FEEDBACK && !p.output);
+}
+static void missing_feedback(void)
+{
+    /* 启动时即使读数持续刷新，双零或不随激励增长的底噪也不能反复升幅。 */
+    for(int automatic=0;automatic<2;++automatic) for(uint8_t i=0;i<7;++i) {
+        struct power p=initialized();
+        assert(power_start_current(&p,automatic?POWER_RANGE_AUTO:i,2000,10,0)==0);
+        struct power_reading r={.valid=true};unsigned int updates=0;
+        for(int n=0;n<100 && p.state!=POWER_FAULT;++n) {
+            uint16_t before=hw.amp;tick(&p,50,true,&r);
+            if(hw.amp>before)++updates;
+        }
+        assert(updates<=1 && p.error==POWER_ERROR_FEEDBACK && !hw.amp && !p.output);
+    }
+    for(int automatic=0;automatic<2;++automatic) for(int cc=0;cc<2;++cc) {
+        struct power p=initialized();uint8_t range=automatic?POWER_RANGE_AUTO:0;
+        assert((cc?power_start_current(&p,range,2000,100,0):power_start(&p,range,2000,50000,0))==0);
+        struct power_reading r={.valid=true};unsigned int updates=0;
+        for(int n=0;n<100 && p.state!=POWER_FAULT;++n) {
+            uint16_t before=hw.amp;r.voltage_mv=before?220:0;tick(&p,50,true,&r);
+            if(hw.amp>before)++updates;
+        }
+        assert(updates<=2 && p.state==POWER_FAULT && !hw.amp && !p.output);
+    }
+}
+static void channel_loss(void)
+{
+    delayed=true;noise_mv=220;noise_ma=5;
+    for(int automatic=0;automatic<2;++automatic) for(int cc=0;cc<2;++cc) {
+        for(int fault=0;fault<3;++fault) {
+            struct power p=initialized();uint8_t range=automatic?POWER_RANGE_AUTO:3;
+            gain=30;
+            assert((cc?power_start_current(&p,range,2000,500,0):power_start(&p,range,2000,10000,0))==0);
+            seek(&p,30);for(int n=0;n<100;++n)plant_tick(&p,30);
+            assert(p.state==POWER_RUNNING && p.range==3 && hw.amp>0);
+            struct power_reading r=p.last_reading;
+            if(fault==0)r.current_ma=5;
+            else {r.voltage_mv=0;if(fault==2)r.current_ma=100;}
+            r.apparent_mva=(uint32_t)((uint64_t)r.voltage_mv*r.current_ma/1000);
+            uint16_t before=hw.amp;
+            for(int n=0;n<3 && p.state!=POWER_FAULT;++n) {
+                tick(&p,50,true,&r);assert(hw.amp<=before);
+            }
+            assert(p.state==POWER_FAULT && p.fault_stopped && !hw.amp && !p.output);
+            assert(p.error==(fault==0?POWER_ERROR_OPEN:cc || fault==2?POWER_ERROR_FEEDBACK:POWER_ERROR_SHORT));
+        }
+    }
+}
+static void low_impedance_ramp(void)
+{
+    const uint32_t periods[]={50,20,12,10},hz[]={2000,5000,8000,10000},targets[]={1000,50000};
+    for(int g=12;g<=15;g+=3) for(int f=0;f<4;++f) for(int t=0;t<2;++t) {
+        struct power p=initialized();
+        assert(power_start(&p,0,hz[f],targets[t],0)==0);
+        while(hw.now<6000) {
+            double mv=hw.amp*2900.0/4095.0/sqrt(2.0)*g*7070.0/14100.0;
+            struct power_reading r={.valid=true,.voltage_mv=(uint32_t)lround(hypot(mv,220)),
+                .current_ma=(uint32_t)lround(hypot(mv,5)),.sequence=p.sequence};
+            r.apparent_mva=r.voltage_mv*r.current_ma/1000;
+            tick(&p,periods[f],true,&r);assert(p.state!=POWER_FAULT);
+        }
+        assert(p.state==POWER_RUNNING && p.last_reading.apparent_mva>=targets[t]*65/100);
+        assert(p.last_reading.apparent_mva<=51000);
+    }
+}
 static void current_limits(void)
 {
     delayed=true;
@@ -659,6 +762,9 @@ int main(int argc,char **argv)
         {"capacity_feedback_priority",capacity_feedback_priority},{"target_preserves_limits",target_preserves_limits},
         {"best_effort_loads",best_effort_loads},
         {"constant_current",constant_current},{"current_limits",current_limits},
+        {"low_current",low_current},{"low_current_noise",low_current_noise},
+        {"channel_loss",channel_loss},{"missing_feedback",missing_feedback},
+        {"low_impedance_ramp",low_impedance_ramp},
         {"unstable_impedance",unstable_impedance},{"zero_requires_new_window",zero_requires_new_window},
         {"startup_diagnosis",startup_diagnosis},
         {"high_relay_route",high_relay_route},{"high_relay_no_feedback",high_relay_no_feedback},

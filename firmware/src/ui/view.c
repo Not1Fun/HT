@@ -242,7 +242,10 @@ static int send_debug(const struct view_snapshot *s, enum dgus_crc crc, view_sen
     for (unsigned int i = 0; i < 8 && rc == VIEW_OK; ++i) {
         char text[VIEW_TEXT_BYTES] = {0};
         switch (i) {
-        case 0: strcpy(text, relays[s->debug.relay]); break;
+        case 0:
+            /* 线圈仍有命令时，OFF 只是预选。 */
+            strcpy(text, !s->debug.relay && s->debug.coils ? "OFF?" : relays[s->debug.relay]);
+            break;
         case 1: format_number(text, s->debug.frequency / 1000u, 0); break;
         case 2: format_number(text, s->debug.millivolts_pp, 0); break;
         case 3: strcpy(text, s->debug.state == 2 ? "ON" : s->debug.starting ? "WAIT" : s->debug.pending ? "START?" : "OFF"); break;

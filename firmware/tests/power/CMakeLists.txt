@@ -10,6 +10,7 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
 endif()
 foreach(case IN ITEMS constant_current current_limits measured_target_tolerance capacity_feedback_priority target_preserves_limits best_effort_loads
     high_relay_route high_relay_no_feedback transformer_rematch
+    low_current low_current_noise channel_loss missing_feedback low_impedance_ramp
     startup_diagnosis capacity_rematch saturation_tolerance unstable_impedance zero_requires_new_window
     gain_conversion auto_power_matrix auto_noise_gain auto_capacity auto_quantized_regulation sequence timing all_ranges stop_stages interlock_stages io_failure stale
     regulation limits open_short continuous rms_scaling rms_clipping relay_mutex

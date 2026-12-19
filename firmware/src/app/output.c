@@ -38,15 +38,20 @@ static struct {
 static uint32_t stop_epoch, active_epoch;
 static volatile uint32_t protection_epoch;
 static volatile uint32_t protection_reason;
+static uint32_t panel_latch;
+static bool armed;
 static bool initialized, shut_down;
-static bool panel_allows_output(void)
+static uint32_t panel_blocked(int64_t now)
 {
-    if (!inputs.okay || !inputs.connected || (inputs.raw & BIT(6))) return false;
+    uint32_t reasons = 0;
+    if (!inputs.okay) reasons |= OUTPUT_REASON_BIT(OUTPUT_REASON_INPUT_IO);
+    if (now < inputs.time || now - inputs.time >= 100) reasons |= OUTPUT_REASON_BIT(OUTPUT_REASON_INPUT_STALE);
+    if (!inputs.connected) reasons |= OUTPUT_REASON_BIT(OUTPUT_REASON_SCREEN);
+    if (inputs.raw & BIT(6)) reasons |= OUTPUT_REASON_BIT(OUTPUT_REASON_ENABLE);
 #if !defined(CONFIG_HT_OUTPUT_BENCH) || DT_NODE_HAS_PROP(BOARD_NODE, ksafe_gpios)
-    if (inputs.raw & BIT(7)) return false;
+    if (inputs.raw & BIT(7)) reasons |= OUTPUT_REASON_BIT(OUTPUT_REASON_DOOR);
 #endif
-    int64_t now = k_uptime_get();
-    return now >= inputs.time && now - inputs.time < 100;
+    return reasons;
 }
 static int watchdog_channel;
 static struct {
@@ -55,32 +60,72 @@ static struct {
     int result;
     int64_t began, sampled, healthy;
 } recovery;
+/* 只在输出线程更新。静音会重启待机 ADC，合载前须收到新窗口。 */
+static struct {
+    struct power_reading reading;
+    int64_t muted;
+    uint32_t sequence;
+    enum power_error error;
+} path;
+
+static bool fresh_sample(const struct power_reading *r, int64_t now)
+{
+    return r->valid && now >= r->time_ms && now - r->time_ms < 150;
+}
+
+static enum power_error check_quiet(int64_t now)
+{
+    const struct power_reading *r = &path.reading;
+    if (!fresh_sample(r, now) || r->sequence == path.sequence || r->time_ms <= path.muted)
+        return POWER_ERROR_FIRST_SAMPLE;
+    if (r->voltage_mv > 3000 || r->current_ma > 100) return POWER_ERROR_ZERO;
+    return POWER_ERROR_NONE;
+}
 
 static int mute(void *ctx)
 {
     ARG_UNUSED(ctx);
     int rc = signal_io_stop();
     board_io_ksafe(false);
+    path.muted = k_uptime_get();
+    path.sequence = path.reading.sequence;
     return rc;
 }
-static int select_path(uint8_t value, bool connect_load)
+static int select_path(uint8_t value, bool connect_load, bool releasing)
 {
     bool close = connect_load && (value & 0xfeu);
     if (!close) board_io_ksafe(false);
-    if (value && signal_io_failed()) return -EIO;
+    /* 停机的 0x01 只保留已经吸合的 K1，不能因为门开而阻止断抽头。 */
+    if (!value || releasing) return relay_io_select(value);
+    if (close) {
+        path.error = check_quiet(k_uptime_get());
+        if (path.error) return -EIO;
+    }
+    if (signal_io_failed()) return -EIO;
     int rc = relay_io_select(value);
     if (rc != 0) { board_io_ksafe(false); return rc; }
     k_spinlock_key_t key = k_spin_lock(&guard);
-    bool tripped = value && (signal_io_failed() || protection_reason || !panel_allows_output());
-    if (close)
-        board_io_ksafe(!tripped && !shut_down && active_epoch == stop_epoch);
+    int64_t now = k_uptime_get();
+    panel_latch |= panel_blocked(now);
+    if (close) path.error = check_quiet(now);
+    if (panel_latch || protection_reason) path.error = POWER_ERROR_INTERLOCK;
+    bool tripped = signal_io_failed() || path.error;
+    if (close) board_io_ksafe(!tripped && !shut_down && active_epoch == stop_epoch);
     k_spin_unlock(&guard, key);
     if (tripped) { (void)relay_io_select(0); return -EIO; }
     return rc;
 }
-static int select_range(void *ctx, uint8_t value) { ARG_UNUSED(ctx); return select_path(value, true); }
+static int select_range(void *ctx, uint8_t value)
+{
+    ARG_UNUSED(ctx);
+    return select_path(value, true, control.state == POWER_STOPPING);
+}
 #if defined(CONFIG_HT_OUTPUT_BENCH)
-static int select_debug(void *ctx, uint8_t value) { ARG_UNUSED(ctx); return select_path(value, debug.wave); }
+static int select_debug(void *ctx, uint8_t value)
+{
+    ARG_UNUSED(ctx);
+    return select_path(value, debug.wave, debug.state == BENCH_STOP);
+}
 #endif
 static int start_signal(void *ctx, uint32_t frequency) { ARG_UNUSED(ctx); return signal_io_start(frequency); }
 static int level(void *ctx, uint16_t amplitude) { ARG_UNUSED(ctx); return dds_io_set_amplitude(amplitude); }
@@ -158,13 +203,19 @@ void output_inputs(uint8_t raw, bool connected, bool io_ok)
     inputs.connected = connected;
     inputs.okay = io_ok;
     inputs.time = k_uptime_get();
-    if (!panel_allows_output()) {
+    uint32_t reasons = panel_blocked(inputs.time);
+    if (reasons) {
         /* 不等待输出线程：门开/输入失效立即静音并撤销线圈命令。 */
-        bool active = published.active;
+        if (armed) {
+            panel_latch |= reasons;
+            signal_io_fault();
+        }
+        published.available = false;
+        published.blocked |= reasons;
 #if defined(CONFIG_HT_OUTPUT_BENCH)
-        active |= published.debug.busy;
+        published.debug.dac_available = false;
+        published.debug.blocked |= reasons;
 #endif
-        if (active) signal_io_fault();
         board_io_ksafe(false);
         request.pending = false;
     }
@@ -177,7 +228,7 @@ static int queue_start(uint8_t range, uint32_t frequency, uint32_t target, bool 
         (frequency != 2000 && frequency != 5000 && frequency != 8000 && frequency != 10000)) return -EINVAL;
     k_spinlock_key_t key = k_spin_lock(&guard);
     int rc = 0;
-    if (!published.ready || !published.available || shut_down || !panel_allows_output()) rc = -EACCES;
+    if (!published.ready || !published.available || shut_down || panel_blocked(k_uptime_get())) rc = -EACCES;
     else if (published.running || published.switching || published.clearing || request.clear || request.pending || request.stop) rc = -EBUSY;
     else {
 #if defined(CONFIG_HT_OUTPUT_BENCH)
@@ -209,7 +260,7 @@ int output_debug(uint8_t relay, uint32_t frequency, uint16_t millivolts_pp, bool
     k_spinlock_key_t key = k_spin_lock(&guard);
     int rc = 0;
     bool available = relay == 0 && wave ? published.debug.dac_available : published.available;
-    if (!published.ready || !available || shut_down || published.fault || !panel_allows_output()) rc = -EACCES;
+    if (!published.ready || !available || shut_down || published.fault || panel_blocked(k_uptime_get())) rc = -EACCES;
     else if (published.active || published.switching || published.clearing || request.clear || request.pending || request.stop) rc = -EBUSY;
     else {
         request.pending = request.debug = true;
@@ -325,11 +376,7 @@ static void clear_poll(bool begin, bool stop, uint32_t blocked,
         if (rc == 0 && !cancelled(NULL)) rc = signal_io_recover();
         else if (rc == 0) rc = -ECANCELED;
         if (rc != 0) { finish_clear(rc); return; }
-        k_spinlock_key_t key = k_spin_lock(&guard);
-        bool unchanged = recovery.protection == protection_epoch;
-        if (unchanged) protection_reason = 0;
-        k_spin_unlock(&guard, key);
-        if (!unchanged) { finish_clear(-EIO); return; }
+        if (recovery.protection != protection_epoch) { finish_clear(-EIO); return; }
         recovery.sequence = signal->reading.sequence;
         recovery.sampled = k_uptime_get();
         recovery.phase = 2;
@@ -352,6 +399,8 @@ static void clear_poll(bool begin, bool stop, uint32_t blocked,
         bool valid = !shut_down && recovery.epoch == stop_epoch &&
             recovery.protection == protection_epoch && !signal_io_failed();
         if (valid) {
+            panel_latch = 0;
+            protection_reason = 0;
             struct power_ops ops = control.ops;
             (void)power_init(&control, &ops);
 #if defined(CONFIG_HT_OUTPUT_BENCH)
@@ -362,6 +411,13 @@ static void clear_poll(bool begin, bool stop, uint32_t blocked,
         k_spin_unlock(&guard, key);
         finish_clear(valid ? 0 : -ECANCELED);
     } else if (now - recovery.began >= 1000) finish_clear(required ? -EACCES : -ETIMEDOUT);
+}
+
+/* 合抽头前允许 ADC 重建窗口；已经接通时任何失效立即停机。 */
+static bool wait_quiet(bool connected, int64_t now)
+{
+    path.error = check_quiet(now);
+    return !connected && path.error == POWER_ERROR_FIRST_SAMPLE && now - path.muted < 250;
 }
 
 static void run(void *a, void *b, void *c)
@@ -379,19 +435,17 @@ static void run(void *a, void *b, void *c)
         int64_t now = k_uptime_get();
         k_spinlock_key_t key = k_spin_lock(&guard);
         bool alive = inputs.okay && now - inputs.time < 100 && !shut_down;
-        uint32_t blocked = protection_reason;
+        uint32_t panel = panel_blocked(now);
+        if (board_rc != 0) panel |= OUTPUT_REASON_BIT(OUTPUT_REASON_INPUT_IO);
+        if (armed) panel_latch |= panel;
+        uint32_t latched = panel_latch | protection_reason;
+        uint32_t blocked = panel;
 #define BLOCK_IF(condition, reason) do { if (condition) blocked |= OUTPUT_REASON_BIT(reason); } while (0)
         BLOCK_IF(shut_down, OUTPUT_REASON_SHUTDOWN);
-        BLOCK_IF(!inputs.okay || board_rc != 0, OUTPUT_REASON_INPUT_IO);
-        BLOCK_IF(now < inputs.time || now - inputs.time >= 100, OUTPUT_REASON_INPUT_STALE);
-        BLOCK_IF(!inputs.connected, OUTPUT_REASON_SCREEN);
-        BLOCK_IF(inputs.raw & BIT(6), OUTPUT_REASON_ENABLE);
-#if !defined(CONFIG_HT_OUTPUT_BENCH) || DT_NODE_HAS_PROP(BOARD_NODE, ksafe_gpios)
-        BLOCK_IF(inputs.raw & BIT(7), OUTPUT_REASON_DOOR);
-#endif
         bool stop = request.stop;
         bool start = request.pending;
         bool clear = request.clear;
+        if (start) armed = true;
         if (start || clear) active_epoch = request.epoch;
         uint8_t range = request.range;
         uint32_t frequency = request.frequency, target = request.target;
@@ -420,7 +474,7 @@ static void run(void *a, void *b, void *c)
             BLOCK_IF(digital & BIT(BOARD_OV), OUTPUT_REASON_OV);
         }
         if (signal_io_failed()) rc = -EIO;
-        BLOCK_IF(rc != 0 && board_rc == 0, OUTPUT_REASON_SAMPLE_IO);
+        BLOCK_IF(rc != 0 && board_rc == 0 && !latched, OUTPUT_REASON_SAMPLE_IO);
         BLOCK_IF(now < signal.temperature_ms || now - signal.temperature_ms >= 1000, OUTPUT_REASON_TEMP_STALE);
         for (size_t i = 0; i < 3; ++i) {
             bool open = signal.temperature.samples[i].status == NTC_SATURATED &&
@@ -430,30 +484,27 @@ static void run(void *a, void *b, void *c)
             BLOCK_IF(signal.temperature.samples[i].status == NTC_OK &&
                 signal.temperature.samples[i].decicelsius >= HT_OUTPUT_TEMP_LIMIT_DC, OUTPUT_REASON_NTC1_HOT + i);
         }
-        bool permitted = blocked == 0;
+        bool permitted = blocked == 0 && !latched;
 #if defined(CONFIG_HT_OUTPUT_BENCH)
         /* 仅全释放的DAC试波容许NTC开路，短路与有效过温仍拒绝。 */
         uint32_t dac_blocked = blocked & ~(OUTPUT_REASON_BIT(OUTPUT_REASON_NTC1_OPEN) |
             OUTPUT_REASON_BIT(OUTPUT_REASON_NTC2_OPEN) | OUTPUT_REASON_BIT(OUTPUT_REASON_NTC3_OPEN));
-        bool dac_permitted = dac_blocked == 0;
+        bool dac_permitted = dac_blocked == 0 && !latched;
 #endif
 #undef BLOCK_IF
         bool clearing = clear || recovery.phase != 0;
-        if (rc != 0 && !clearing) {
-            signal.reading.valid = false;
-            uint32_t interlock = OUTPUT_REASON_BIT(OUTPUT_REASON_DOOR) |
-                OUTPUT_REASON_BIT(OUTPUT_REASON_ENABLE) | OUTPUT_REASON_BIT(OUTPUT_REASON_SCREEN) |
-                OUTPUT_REASON_BIT(OUTPUT_REASON_INPUT_IO) | OUTPUT_REASON_BIT(OUTPUT_REASON_INPUT_STALE);
-            enum power_error error = protection_reason || (blocked & interlock) ?
+        if ((rc != 0 || latched) && !clearing) {
+            if (rc != 0) signal.reading.valid = false;
+            enum power_error error = latched || protection_reason || panel ?
                 POWER_ERROR_INTERLOCK : POWER_ERROR_SAMPLE;
 #if defined(CONFIG_HT_OUTPUT_BENCH)
-            if (debug.state != BENCH_IDLE) bench_fail(&debug, error);
+            if (debug.state != BENCH_IDLE && debug.state != BENCH_FAULT) bench_fail(&debug, error);
 #endif
             power_fail(&control, error);
         }
-        /* 仅限制启动准入，输出起始的首窗等待仍由POWER_ZERO管理。 */
-        bool sample_ready = signal.reading.valid && now >= signal.reading.time_ms &&
-            now - signal.reading.time_ms < 150;
+        bool sample_ready = fresh_sample(&signal.reading, now);
+        path.reading = signal.reading;
+        path.error = POWER_ERROR_NONE;
         clear_poll(clear, stop, blocked, &signal, sample_ready, now);
         if (clearing) start = false;
 #if defined(CONFIG_HT_OUTPUT_BENCH)
@@ -463,15 +514,30 @@ static void run(void *a, void *b, void *c)
                  sample_ready && control.state == POWER_IDLE)
             (void)bench_start(&debug, relay, frequency, millivolts_pp, wave, now);
         if (debug.state != BENCH_IDLE) start = false;
-        bench_poll(&debug, debug.relay == 0 && debug.wave ? dac_permitted && debug.output == 0 : permitted,
-                   &signal.reading, k_uptime_get());
+        bool debug_allowed = debug.relay == 0 && debug.wave ? dac_permitted && debug.output == 0 : permitted;
+        int64_t debug_now = k_uptime_get();
+        bool check_debug = debug.wave && debug.relay >= 2 && debug_allowed &&
+            !cancelled(NULL) && debug_now < debug.expires &&
+            ((debug.state == BENCH_TRANS && debug_now >= debug.deadline) || debug.state == BENCH_TAP);
+        if (!check_debug || !wait_quiet(debug.state == BENCH_TAP, debug_now)) {
+            if (check_debug && path.error) bench_fail(&debug, path.error);
+            else bench_poll(&debug, debug_allowed, &signal.reading, debug_now);
+        }
+        if (debug.error == POWER_ERROR_IO && path.error) debug.error = path.error;
 #endif
         if (stop) power_stop(&control, now);
         else if (start && permitted && sample_ready) {
             if (current) (void)power_start_current(&control, range, frequency, target, now);
             else (void)power_start(&control, range, frequency, target, now);
         }
-        power_poll(&control, permitted, &signal.reading, k_uptime_get());
+        int64_t poll_now = k_uptime_get();
+        bool check_load = permitted && !cancelled(NULL) &&
+            ((control.state == POWER_TRANS && poll_now >= control.deadline) || control.state == POWER_TAP);
+        if (!check_load || !wait_quiet(control.state == POWER_TAP, poll_now)) {
+            if (check_load && path.error) power_fail(&control, path.error);
+            else power_poll(&control, permitted, &signal.reading, poll_now);
+        }
+        if (control.error == POWER_ERROR_IO && path.error) control.error = path.error;
         uint8_t applied = POWER_RANGE_AUTO;
         if (control.state != POWER_FAULT)
             for (uint8_t i = 0; i < 7; ++i) if (control.output & BIT(i + 1)) applied = i;
@@ -520,6 +586,22 @@ static void run(void *a, void *b, void *c)
         next.clear_needed = next.fault || (blocked & (OUTPUT_REASON_BIT(OUTPUT_REASON_OC) |
             OUTPUT_REASON_BIT(OUTPUT_REASON_OV))) != 0;
         key = k_spin_lock(&guard);
+        armed = next.active;
+#if defined(CONFIG_HT_OUTPUT_BENCH)
+        armed |= next.debug.busy && debug.state != BENCH_STOP && debug.state != BENCH_RELEASE;
+#endif
+        /* 记录原始联锁，清除资格始终以实时输入为准。主动停采不伪装成采样故障。 */
+        latched = panel_latch | protection_reason;
+        if (latched) {
+            uint32_t muted = OUTPUT_REASON_BIT(OUTPUT_REASON_SAMPLE_IO) |
+                OUTPUT_REASON_BIT(OUTPUT_REASON_SAMPLE_STALE) | OUTPUT_REASON_BIT(OUTPUT_REASON_TEMP_STALE);
+            next.available = false;
+            next.blocked = (next.blocked & ~muted) | latched;
+#if defined(CONFIG_HT_OUTPUT_BENCH)
+            next.debug.dac_available = false;
+            next.debug.blocked = (next.debug.blocked & ~muted) | latched;
+#endif
+        }
         next.clearing |= request.clear;
         published = next;
         k_spin_unlock(&guard, key);

@@ -53,6 +53,13 @@ add_test(NAME screen_debug_reasons COMMAND screen_debug_tests reasons)
 
 add_test(NAME screen_debug_manual_selection COMMAND screen_debug_tests manual_selection)
 
+foreach(case IN ITEMS simultaneous_stop idle_protection)
+  add_test(NAME screen_output_${case} COMMAND screen_output_tests ${case})
+  add_test(NAME screen_debug_${case} COMMAND screen_debug_tests ${case})
+endforeach()
+add_test(NAME screen_debug_live_status COMMAND screen_debug_tests live_debug_status)
+add_test(NAME screen_debug_trial_rearm COMMAND screen_debug_tests trial_rearm)
+
 add_executable(screen_drs_tests test_screen_output.c ../../src/core/drs.c
     ../../src/ui/panel.c ../../src/ui/encoder.c ../../src/ui/dgus.c
     ../../src/ui/view.c ../../src/core/event_log.c)

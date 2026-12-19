@@ -103,7 +103,12 @@ function clear() {
   assert.equal(text('debug_coils'),'10000001'); advance(30001); assert.equal(text('debug_coils'),'00000000');
   click('cw'); click('cw'); click('cw'); assert.equal(text('debug_relay'),'K2 1R'); click('press');
   for(let i=0;i<3;i++) click('down'); click('cw'); click('press');
-  assert.equal(text('debug_wave'),'ON'); advance(10001); assert.equal(text('debug_wave'),'OFF');
+  assert.equal(text('debug_wave'),'ON');
+  click('up'); click('up'); click('up'); click('ccw'); click('ccw');
+  assert.equal(text('debug_relay'),'OFF?'); assert.equal(text('debug_wave'),'ON');
+  assert.equal(text('debug_coils'),'00000010');
+  click('down'); click('down'); click('down');
+  advance(10001); assert.equal(text('debug_wave'),'OFF');
   click('cw'); click('press'); assert.equal(text('debug_wave'),'ON'); click('right');page(4);
   click('left');page(3);assert.equal(text('debug_coils'),'00000000'); assert.equal(text('debug_wave'),'OFF');
   click('right'); page(4); checked('temperature-invalid',true);

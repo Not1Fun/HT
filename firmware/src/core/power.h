@@ -40,10 +40,12 @@ struct power {
     int64_t level_milli;
     uint16_t amplitude;
     bool fault_stopped;
-    bool automatic, matching;
+    bool automatic, matching, feedback_locked;
     uint8_t candidate, stable, changes, rematches;
     uint16_t ramp_base;
     uint32_t noise_mv, noise_ma;
+    uint32_t weak_mv, weak_ma;
+    uint16_t weak_code;
     uint32_t load_mohm;
     uint32_t impedance[3];
     uint8_t impedance_count, impedance_next;

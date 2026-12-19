@@ -6,7 +6,12 @@ static uint32_t digital = BIT(BOARD_SENSOR)|BIT(BOARD_COIL)|
     (HT_TEST_KSAFE ? 0 : BIT(BOARD_DC)|BIT(BOARD_AC));
 static struct signal_snapshot measured;
 static bool signal_failed, signal_active, sampling, relay_failure, fault_during_select, cancelled_select;
-static bool sample_invalid;
+static bool sample_invalid, freeze_sequence;
+static int after_mute_ms;
+static uint32_t quiet_mv;
+static int tap_delay_ms;
+static bool door_at_tap;
+static unsigned int tap_requests;
 static uint8_t stop_at;
 static int observed_stops;
 static int signal_error, board_error, starts;
@@ -40,7 +45,11 @@ int board_io_read(uint32_t *value) {if(board_error)return -EIO;*value=digital;re
 bool board_io_has_supply_contacts(void) { return !HT_TEST_KSAFE; }
 bool board_io_has_coil_monitor(void) { return !HT_TEST_KSAFE; }
 int signal_io_init(void) {sampling=true;return 0;}
-int signal_io_stop(void) {signal_active=false;sampling=!signal_failed;amplitude=0;return 0;}
+int signal_io_stop(void) {
+    signal_active=false;sampling=!signal_failed;amplitude=0;
+    reading_after=clock_time+after_mute_ms;
+    return 0;
+}
 void signal_io_fault(void) {signal_failed=true;(void)signal_io_stop();}
 bool signal_io_failed(void) {return signal_failed;}
 int signal_io_recover(void) {
@@ -58,11 +67,11 @@ int signal_io_start(uint32_t hz) {
 int signal_io_poll(struct signal_snapshot *s) {
     if(signal_error || signal_failed)return -EIO;
     static const uint32_t nominal[]={7070,12250,22360,38730,70700,122500,223600};
-    uint32_t mv=nominal[control.range]*amplitude/2047;
+    uint32_t mv=signal_active?nominal[control.range]*amplitude/2047:quiet_mv;
     measured.reading.voltage_mv=mv;measured.reading.current_ma=mv/30;
     measured.reading.apparent_mva=(uint32_t)((uint64_t)mv*(mv/30)/1000);
     measured.reading.time_ms=clock_time-sample_age;
-    if(clock_time%50==0 || !measured.reading.sequence)measured.reading.sequence++;
+    if(!freeze_sequence && (clock_time%50==0 || !measured.reading.sequence))measured.reading.sequence++;
     measured.reading.valid=sampling && !sample_invalid && clock_time>=reading_after;
     measured.temperature_ms=clock_time;*s=measured;
     return 0;
@@ -72,6 +81,11 @@ int relay_io_select(uint8_t value) {
     if(relay_failure)return -EIO;
     if(value!=relay_value)assert(!ksafe);
     relay_value=value;
+    if(value & 0xfeu) {
+        ++tap_requests;
+        if(door_at_tap)output_inputs(panel_raw|BIT(7),true,true);
+        clock_time+=tap_delay_ms;
+    }
     if(value && fault_during_select)signal_io_fault();
     if(value && value == stop_at) {stop_at=0;cancelled_select=true;output_stop();}
     return 0;
@@ -172,6 +186,59 @@ static void first_window_grace(void) {
     start_output();
     assert(!published.fault && published.running && published.signal.reading.valid);
 }
+static void preflight_blank(void) {
+    setup();after_mute_ms=146;
+    assert(output_start(3,2000,1000)==0);advance(140);
+    assert(!ksafe && !tap_requests && !starts && !published.fault);
+    advance(120);assert(tap_requests==1 && starts==1 && published.running);
+    assert(!HT_TEST_KSAFE || ksafe_on_ms>=146);
+}
+static void preflight_missing(void) {
+    setup();assert(output_start(4,2000,1000)==0);
+    advance(1);sample_invalid=true;advance(110);
+    assert(!tap_requests && !ksafe && !starts && !published.fault);
+    advance(160);
+    assert(published.fault && published.error==POWER_ERROR_FIRST_SAMPLE);
+    assert(!tap_requests && !ksafe_rises && !starts && !relay_value);
+}
+static void preflight_replay(void) {
+    setup();freeze_sequence=true;
+    assert(output_start(3,2000,1000)==0);advance(300);
+    assert(published.fault && published.error==POWER_ERROR_FIRST_SAMPLE);
+    assert(!tap_requests && !ksafe_rises && !starts && !relay_value);
+}
+static void preflight_residual(void) {
+    setup();assert(output_start(3,2000,1000)==0);
+    advance(1);quiet_mv=3200;advance(200);
+    assert(published.fault && published.error==POWER_ERROR_ZERO);
+    assert(!tap_requests && !ksafe_rises && !starts && !relay_value);
+}
+static void preflight_expired(void) {
+    setup();assert(output_start(3,2000,1000)==0);
+    advance(1);sample_age=35;tap_delay_ms=110;advance(140);
+    assert(published.fault && published.error==POWER_ERROR_INTERLOCK);
+    assert(!ksafe_rises && !starts && !relay_value);
+    assert(published.blocked & OUTPUT_REASON_BIT(OUTPUT_REASON_INPUT_STALE));
+}
+static void preflight_door(void) {
+    setup();door_at_tap=true;
+    assert(output_start(3,2000,1000)==0);advance(190);
+    assert(!ksafe_rises && !starts && !relay_value && published.fault);
+    assert(published.error==POWER_ERROR_INTERLOCK && (published.blocked & OUTPUT_REASON_BIT(OUTPUT_REASON_DOOR)));
+}
+static void settle_loss(void) {
+    setup();assert(output_start(3,2000,1000)==0);advance(100);
+    assert(tap_requests==1 && !starts);
+    sample_invalid=true;advance(1);
+    assert(published.fault && !ksafe && !starts && !relay_value);
+}
+static void auto_recheck(void) {
+    setup();assert(output_start(POWER_RANGE_AUTO,2000,1000)==0);
+    for(int i=0;i<8000 && !control.changes;++i)advance(1);
+    assert(control.changes==1 && control.state==POWER_MUTING && tap_requests==1 && !ksafe);
+    sample_invalid=true;advance(300);
+    assert(published.error==POWER_ERROR_FIRST_SAMPLE && !ksafe && !relay_value && tap_requests==1);
+}
 static void protection_race(void) {
     setup();fault_during_select=true;assert(output_start(3,2000,1000)==0);advance(200);
     assert(published.fault && signal_failed && starts==0 && relay_value==0 && !ksafe_rises);
@@ -232,6 +299,37 @@ static void door_recovery(void) {
     advance(2000);assert(starts==(int)before);
     start_output();assert(published.running);
 }
+static void door_pulse(void) {
+    setup();start_output();
+    output_inputs(panel_raw|BIT(7),true,true);heartbeat();
+    assert(!ksafe && !signal_active && !published.available);
+    advance(1200);
+    assert(published.fault && published.error==POWER_ERROR_INTERLOCK);
+    assert(published.blocked==(OUTPUT_REASON_BIT(OUTPUT_REASON_FAULT)|OUTPUT_REASON_BIT(OUTPUT_REASON_DOOR)));
+    assert(output_clear()==0);advance(280);
+    assert(!published.fault && published.available && published.blocked==0 && !ksafe);
+}
+static void mixed_trip(void) {
+    setup();start_output();
+    protection(NULL,&oc_callback,0);panel_raw|=BIT(7);heartbeat();advance(10);
+    assert(published.error==POWER_ERROR_INTERLOCK && !ksafe && !relay_value);
+    assert(output_clear()==0);advance(1100);
+    assert(published.fault && published.clear_result==-EACCES);
+    panel_raw&=~BIT(7);heartbeat();advance(5);
+    assert(published.blocked & OUTPUT_REASON_BIT(OUTPUT_REASON_OC));
+    assert(published.blocked & OUTPUT_REASON_BIT(OUTPUT_REASON_DOOR));
+    assert(!(published.blocked & OUTPUT_REASON_BIT(OUTPUT_REASON_SAMPLE_IO)));
+    assert(output_clear()==0);advance(280);assert(published.available && !published.fault && !published.blocked);
+}
+static void stop_door(void) {
+    setup();assert(output_start(4,2000,1000)==0);advance(110);
+    assert(relay_value==0x21);output_stop();advance(1);
+    panel_raw|=BIT(7);heartbeat();advance(100);
+    assert(!published.fault && !ksafe && !relay_value && control.state==POWER_IDLE);
+    assert(published.blocked==OUTPUT_REASON_BIT(OUTPUT_REASON_DOOR));
+    panel_raw&=~BIT(7);heartbeat();advance(1);
+    assert(published.available && !starts);
+}
 static void assert_tripped(void) {
     advance(1);
     assert(published.fault && !published.available && !signal_active && amplitude==0 && relay_value==0);
@@ -257,6 +355,38 @@ static void protection_origin(void) {
 }
 
 #if defined(CONFIG_HT_OUTPUT_BENCH)
+static void trial_missing(void) {
+    setup();assert(output_debug(6,2000,25,true)==0);
+    advance(1);sample_invalid=true;advance(130);
+    assert(!tap_requests && !ksafe && !starts && !published.fault);
+    advance(150);
+    assert(published.fault && published.error==POWER_ERROR_FIRST_SAMPLE);
+    assert(!tap_requests && !ksafe_rises && !starts && !relay_value);
+}
+static void trial_door(void) {
+    setup();assert(output_debug(6,2000,25,true)==0);advance(500);
+    assert(ksafe && signal_active && published.debug.wave);
+    output_inputs(panel_raw|BIT(7),true,true);heartbeat();advance(1);
+    assert(!ksafe && !signal_active && !published.debug.dac_available && !relay_value);
+    assert(published.error==POWER_ERROR_INTERLOCK && (published.debug.blocked & OUTPUT_REASON_BIT(OUTPUT_REASON_DOOR)));
+    assert(output_clear()==0);advance(300);
+    assert(!published.fault && published.debug.dac_available && !ksafe && !relay_value);
+}
+static void trial_stop_door(void) {
+    setup();assert(output_debug(6,2000,25,true)==0);advance(500);
+    assert(ksafe && signal_active);output_stop();advance(1);
+    panel_raw|=BIT(7);heartbeat();advance(100);
+    assert(!published.fault && !ksafe && !relay_value && !signal_active && !published.debug.busy);
+}
+static void trial_stale(void) {
+    setup();assert(output_debug(2,2000,25,true)==0);advance(500);
+    between_steps=NULL;advance(150);
+    assert(published.fault && published.error==POWER_ERROR_INTERLOCK && !ksafe && !relay_value);
+    between_steps=heartbeat;heartbeat();advance(5);
+    assert((published.blocked & OUTPUT_REASON_BIT(OUTPUT_REASON_INPUT_STALE)) && published.clear_needed);
+    assert(output_clear()==0);advance(300);
+    assert(published.available && !published.fault && !signal_active && !ksafe);
+}
 static void debug_cycle(void) {
     setup();assert(output_debug(2,2000,25,false)==0);advance(200);
     assert(published.debug.busy && relay_value==2 && !signal_active && !ksafe);
@@ -497,6 +627,7 @@ int main(int argc,char **argv) {
     RUN(automatic_interlocks)
     RUN(protection_origin)
 #if defined(CONFIG_HT_OUTPUT_BENCH)
+    RUN(trial_missing) RUN(trial_door) RUN(trial_stop_door) RUN(trial_stale)
     RUN(debug_cycle) RUN(debug_fault) RUN(debug_disconnect)
     RUN(dac_one_volt)
     RUN(dac_open_ntc) RUN(dac_guards) RUN(dac_relay_guard)
@@ -505,6 +636,9 @@ int main(int argc,char **argv) {
     RUN(stop_priority) RUN(interlocks) RUN(stale_ui) RUN(sample_fault)
     RUN(standby_sampling) RUN(standby_board_fault) RUN(init_failure)
     RUN(sample_permission) RUN(pending_sample_invalid) RUN(first_window_grace)
+    RUN(preflight_blank) RUN(preflight_missing) RUN(preflight_replay) RUN(preflight_residual)
+    RUN(preflight_expired) RUN(preflight_door) RUN(settle_loss) RUN(auto_recheck)
+    RUN(door_pulse) RUN(mixed_trip) RUN(stop_door)
     RUN(protection_race) RUN(stop_in_flight) RUN(relay_fault) RUN(shutdown_output)
     RUN(enclosure_interlocks) RUN(running_oc) RUN(running_ov) RUN(running_sensor_loss)
     RUN(door_recovery)

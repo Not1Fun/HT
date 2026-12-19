@@ -57,7 +57,7 @@
       "path": "firmware/src/app/output.c",
       "module": "app",
       "brief": "独立输出线程执行控制；STOP取消待启动，硬件保护ISR直接静音。",
-      "sha256": "f0ecfd46ec0ed7161ee1b8d7aca7c420180e471e63d9aaf410aa2a5399331750",
+      "sha256": "686bd21a2904c5cb211b7bc848d67da20a6d6b3a75aaeeaf0ee129327d5232ac",
       "includes": [
         "app/output.h",
         "core/bench.h",
@@ -99,7 +99,7 @@
       "path": "firmware/src/app/screen_panel.c",
       "module": "app",
       "brief": "面板导航、温度和日志；正式输出自动匹配，频率和VA由面板提交。",
-      "sha256": "e40604477e6d817db1b75e18feba6f2d1a0112cbd421e46d66487d14d1d87afb",
+      "sha256": "808f0ee0f8444fce8c06074b325d59317f41d69b0116bcbadc089fbb66813494",
       "includes": [
         "app/screen_panel.h",
         "platform/board_io.h",
@@ -176,7 +176,7 @@
       "path": "firmware/src/core/drs.c",
       "module": "core",
       "brief": "按明纬DRS手册Modbus表读取；不提供任何电源写命令。",
-      "sha256": "6e917a943018455dc00fc7b6a8c1fca455f518b02fdc68b6b3b07bae977e657c",
+      "sha256": "4fe869ce0de0efe12b849c1545e5ef1bc6c750da33d638376bccb21846e5818a",
       "includes": [
         "core/drs.h"
       ]
@@ -231,7 +231,7 @@
       "path": "firmware/src/core/power.c",
       "module": "core",
       "brief": "稳定阻抗选挡与恒VA/恒流调幅；继电器先断后合，停止/故障优先。",
-      "sha256": "e306ce3250bd81d107f38784c6fcd3404035c9f8fca8456ba2be00a00b0cd290",
+      "sha256": "faf706564025f7e720a967e651611d3eac0fb9baedc378c2c03dbd522765aff9",
       "includes": [
         "core/power.h",
         "config/analog.h",
@@ -242,7 +242,7 @@
       "path": "firmware/src/core/power.h",
       "module": "core",
       "brief": "恒VA/恒流输出状态机；所有硬件动作经单一所有者的回调执行。",
-      "sha256": "6ed1a9b63786f5fa9689dd504bbaffa103b6d88b690d1628b1e45ed8920d1a29",
+      "sha256": "e9c6d03a78110c46a8f050a2116120b3fbfdb6e1419f7f6f19f75dcfff908be3",
       "includes": []
     },
     {
@@ -474,7 +474,7 @@
       "path": "firmware/src/ui/view.c",
       "module": "ui",
       "brief": "格式化状态、独立候选值与事件记录，同步屏幕契约。",
-      "sha256": "48770ca15072e02fa53350d27b115bb9620c0af6eb14bf8b42e4e2bb3f37ce06",
+      "sha256": "b554871b1f5bd461c67b51f60d187d8a4e3cf490d607eff12d06b1f49fa7c9d4",
       "includes": [
         "view.h"
       ]
@@ -711,53 +711,35 @@
       "module": "app"
     },
     {
-      "id": "firmware/src/app/output.c:42:panel_allows_output",
-      "name": "panel_allows_output",
+      "id": "firmware/src/app/output.c:44:panel_blocked",
+      "name": "panel_blocked",
       "path": "firmware/src/app/output.c",
-      "line": 42,
+      "line": 44,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/output.c:59:mute",
+      "id": "firmware/src/app/output.c:71:fresh_sample",
+      "name": "fresh_sample",
+      "path": "firmware/src/app/output.c",
+      "line": 71,
+      "linkage": "static",
+      "definition_form": "function",
+      "module": "app"
+    },
+    {
+      "id": "firmware/src/app/output.c:76:check_quiet",
+      "name": "check_quiet",
+      "path": "firmware/src/app/output.c",
+      "line": 76,
+      "linkage": "static",
+      "definition_form": "function",
+      "module": "app"
+    },
+    {
+      "id": "firmware/src/app/output.c:85:mute",
       "name": "mute",
-      "path": "firmware/src/app/output.c",
-      "line": 59,
-      "linkage": "static",
-      "definition_form": "function",
-      "module": "app"
-    },
-    {
-      "id": "firmware/src/app/output.c:66:select_path",
-      "name": "select_path",
-      "path": "firmware/src/app/output.c",
-      "line": 66,
-      "linkage": "static",
-      "definition_form": "function",
-      "module": "app"
-    },
-    {
-      "id": "firmware/src/app/output.c:81:select_range",
-      "name": "select_range",
-      "path": "firmware/src/app/output.c",
-      "line": 81,
-      "linkage": "static",
-      "definition_form": "function",
-      "module": "app"
-    },
-    {
-      "id": "firmware/src/app/output.c:83:select_debug",
-      "name": "select_debug",
-      "path": "firmware/src/app/output.c",
-      "line": 83,
-      "linkage": "static",
-      "definition_form": "function",
-      "module": "app"
-    },
-    {
-      "id": "firmware/src/app/output.c:85:start_signal",
-      "name": "start_signal",
       "path": "firmware/src/app/output.c",
       "line": 85,
       "linkage": "static",
@@ -765,80 +747,89 @@
       "module": "app"
     },
     {
-      "id": "firmware/src/app/output.c:86:level",
+      "id": "firmware/src/app/output.c:94:select_path",
+      "name": "select_path",
+      "path": "firmware/src/app/output.c",
+      "line": 94,
+      "linkage": "static",
+      "definition_form": "function",
+      "module": "app"
+    },
+    {
+      "id": "firmware/src/app/output.c:118:select_range",
+      "name": "select_range",
+      "path": "firmware/src/app/output.c",
+      "line": 118,
+      "linkage": "static",
+      "definition_form": "function",
+      "module": "app"
+    },
+    {
+      "id": "firmware/src/app/output.c:124:select_debug",
+      "name": "select_debug",
+      "path": "firmware/src/app/output.c",
+      "line": 124,
+      "linkage": "static",
+      "definition_form": "function",
+      "module": "app"
+    },
+    {
+      "id": "firmware/src/app/output.c:130:start_signal",
+      "name": "start_signal",
+      "path": "firmware/src/app/output.c",
+      "line": 130,
+      "linkage": "static",
+      "definition_form": "function",
+      "module": "app"
+    },
+    {
+      "id": "firmware/src/app/output.c:131:level",
       "name": "level",
       "path": "firmware/src/app/output.c",
-      "line": 86,
+      "line": 131,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/output.c:87:now_ms",
+      "id": "firmware/src/app/output.c:132:now_ms",
       "name": "now_ms",
       "path": "firmware/src/app/output.c",
-      "line": 87,
+      "line": 132,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/output.c:88:cancelled",
+      "id": "firmware/src/app/output.c:133:cancelled",
       "name": "cancelled",
       "path": "firmware/src/app/output.c",
-      "line": 88,
+      "line": 133,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/output.c:97:protection",
+      "id": "firmware/src/app/output.c:142:protection",
       "name": "protection",
       "path": "firmware/src/app/output.c",
-      "line": 97,
+      "line": 142,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/output.c:107:output_init",
+      "id": "firmware/src/app/output.c:152:output_init",
       "name": "output_init",
       "path": "firmware/src/app/output.c",
-      "line": 107,
+      "line": 152,
       "linkage": "external",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/output.c:154:output_inputs",
+      "id": "firmware/src/app/output.c:199:output_inputs",
       "name": "output_inputs",
-      "path": "firmware/src/app/output.c",
-      "line": 154,
-      "linkage": "external",
-      "definition_form": "function",
-      "module": "app"
-    },
-    {
-      "id": "firmware/src/app/output.c:174:queue_start",
-      "name": "queue_start",
-      "path": "firmware/src/app/output.c",
-      "line": 174,
-      "linkage": "static",
-      "definition_form": "function",
-      "module": "app"
-    },
-    {
-      "id": "firmware/src/app/output.c:194:output_start",
-      "name": "output_start",
-      "path": "firmware/src/app/output.c",
-      "line": 194,
-      "linkage": "external",
-      "definition_form": "function",
-      "module": "app"
-    },
-    {
-      "id": "firmware/src/app/output.c:199:output_start_current",
-      "name": "output_start_current",
       "path": "firmware/src/app/output.c",
       "line": 199,
       "linkage": "external",
@@ -846,73 +837,109 @@
       "module": "app"
     },
     {
-      "id": "firmware/src/app/output.c:205:output_debug",
+      "id": "firmware/src/app/output.c:225:queue_start",
+      "name": "queue_start",
+      "path": "firmware/src/app/output.c",
+      "line": 225,
+      "linkage": "static",
+      "definition_form": "function",
+      "module": "app"
+    },
+    {
+      "id": "firmware/src/app/output.c:245:output_start",
+      "name": "output_start",
+      "path": "firmware/src/app/output.c",
+      "line": 245,
+      "linkage": "external",
+      "definition_form": "function",
+      "module": "app"
+    },
+    {
+      "id": "firmware/src/app/output.c:250:output_start_current",
+      "name": "output_start_current",
+      "path": "firmware/src/app/output.c",
+      "line": 250,
+      "linkage": "external",
+      "definition_form": "function",
+      "module": "app"
+    },
+    {
+      "id": "firmware/src/app/output.c:256:output_debug",
       "name": "output_debug",
       "path": "firmware/src/app/output.c",
-      "line": 205,
+      "line": 256,
       "linkage": "external",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/output.c:224:output_clear",
+      "id": "firmware/src/app/output.c:275:output_clear",
       "name": "output_clear",
       "path": "firmware/src/app/output.c",
-      "line": 224,
+      "line": 275,
       "linkage": "external",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/output.c:244:output_stop",
+      "id": "firmware/src/app/output.c:295:output_stop",
       "name": "output_stop",
       "path": "firmware/src/app/output.c",
-      "line": 244,
+      "line": 295,
       "linkage": "external",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/output.c:253:output_snapshot",
+      "id": "firmware/src/app/output.c:304:output_snapshot",
       "name": "output_snapshot",
       "path": "firmware/src/app/output.c",
-      "line": 253,
+      "line": 304,
       "linkage": "external",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/output.c:260:output_shutdown",
+      "id": "firmware/src/app/output.c:311:output_shutdown",
       "name": "output_shutdown",
       "path": "firmware/src/app/output.c",
-      "line": 260,
+      "line": 311,
       "linkage": "external",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/output.c:272:finish_clear",
+      "id": "firmware/src/app/output.c:323:finish_clear",
       "name": "finish_clear",
       "path": "firmware/src/app/output.c",
-      "line": 272,
+      "line": 323,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/output.c:290:clear_poll",
+      "id": "firmware/src/app/output.c:341:clear_poll",
       "name": "clear_poll",
       "path": "firmware/src/app/output.c",
-      "line": 290,
+      "line": 341,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/output.c:367:run",
+      "id": "firmware/src/app/output.c:417:wait_quiet",
+      "name": "wait_quiet",
+      "path": "firmware/src/app/output.c",
+      "line": 417,
+      "linkage": "static",
+      "definition_form": "function",
+      "module": "app"
+    },
+    {
+      "id": "firmware/src/app/output.c:423:run",
       "name": "run",
       "path": "firmware/src/app/output.c",
-      "line": 367,
+      "line": 423,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
@@ -936,170 +963,161 @@
       "module": "app"
     },
     {
-      "id": "firmware/src/app/screen_panel.c:124:request_stop",
+      "id": "firmware/src/app/screen_panel.c:127:request_stop",
       "name": "request_stop",
       "path": "firmware/src/app/screen_panel.c",
-      "line": 124,
+      "line": 127,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/screen_panel.c:133:request_start",
+      "id": "firmware/src/app/screen_panel.c:136:request_start",
       "name": "request_start",
       "path": "firmware/src/app/screen_panel.c",
-      "line": 133,
+      "line": 136,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/screen_panel.c:149:update_output",
+      "id": "firmware/src/app/screen_panel.c:152:update_output",
       "name": "update_output",
       "path": "firmware/src/app/screen_panel.c",
-      "line": 149,
+      "line": 152,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/screen_panel.c:196:update_dds",
+      "id": "firmware/src/app/screen_panel.c:207:update_dds",
       "name": "update_dds",
       "path": "firmware/src/app/screen_panel.c",
-      "line": 196,
+      "line": 207,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/screen_panel.c:232:scroll_log",
+      "id": "firmware/src/app/screen_panel.c:243:scroll_log",
       "name": "scroll_log",
       "path": "firmware/src/app/screen_panel.c",
-      "line": 232,
+      "line": 243,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/screen_panel.c:241:record_event",
+      "id": "firmware/src/app/screen_panel.c:252:record_event",
       "name": "record_event",
       "path": "firmware/src/app/screen_panel.c",
-      "line": 241,
+      "line": 252,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/screen_panel.c:248:update_digital",
+      "id": "firmware/src/app/screen_panel.c:260:read_battery",
+      "name": "read_battery",
+      "path": "firmware/src/app/screen_panel.c",
+      "line": 260,
+      "linkage": "static",
+      "definition_form": "function",
+      "module": "app"
+    },
+    {
+      "id": "firmware/src/app/screen_panel.c:268:update_digital",
       "name": "update_digital",
       "path": "firmware/src/app/screen_panel.c",
-      "line": 248,
+      "line": 268,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/screen_panel.c:267:update_temperature",
+      "id": "firmware/src/app/screen_panel.c:295:update_temperature",
       "name": "update_temperature",
       "path": "firmware/src/app/screen_panel.c",
-      "line": 267,
+      "line": 295,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/screen_panel.c:298:read_encoder",
+      "id": "firmware/src/app/screen_panel.c:326:read_encoder",
       "name": "read_encoder",
       "path": "firmware/src/app/screen_panel.c",
-      "line": 298,
+      "line": 326,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/screen_panel.c:310:encoder_edge",
+      "id": "firmware/src/app/screen_panel.c:338:encoder_edge",
       "name": "encoder_edge",
       "path": "firmware/src/app/screen_panel.c",
-      "line": 310,
+      "line": 338,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/screen_panel.c:342:stop_encoder",
+      "id": "firmware/src/app/screen_panel.c:370:stop_encoder",
       "name": "stop_encoder",
       "path": "firmware/src/app/screen_panel.c",
-      "line": 342,
+      "line": 370,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/screen_panel.c:363:start_encoder",
+      "id": "firmware/src/app/screen_panel.c:391:start_encoder",
       "name": "start_encoder",
       "path": "firmware/src/app/screen_panel.c",
-      "line": 363,
+      "line": 391,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/screen_panel.c:408:update_keys",
+      "id": "firmware/src/app/screen_panel.c:436:update_keys",
       "name": "update_keys",
       "path": "firmware/src/app/screen_panel.c",
-      "line": 408,
+      "line": 436,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/screen_panel.c:505:update_inputs",
+      "id": "firmware/src/app/screen_panel.c:542:update_inputs",
       "name": "update_inputs",
       "path": "firmware/src/app/screen_panel.c",
-      "line": 505,
+      "line": 542,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/screen_panel.c:554:receive_frame",
+      "id": "firmware/src/app/screen_panel.c:591:receive_frame",
       "name": "receive_frame",
       "path": "firmware/src/app/screen_panel.c",
-      "line": 554,
+      "line": 591,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/screen_panel.c:567:update_link",
+      "id": "firmware/src/app/screen_panel.c:604:update_link",
       "name": "update_link",
       "path": "firmware/src/app/screen_panel.c",
-      "line": 567,
+      "line": 604,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/screen_panel.c:645:display_send",
+      "id": "firmware/src/app/screen_panel.c:682:display_send",
       "name": "display_send",
-      "path": "firmware/src/app/screen_panel.c",
-      "line": 645,
-      "linkage": "static",
-      "definition_form": "function",
-      "module": "app"
-    },
-    {
-      "id": "firmware/src/app/screen_panel.c:670:blocking_reason",
-      "name": "blocking_reason",
-      "path": "firmware/src/app/screen_panel.c",
-      "line": 670,
-      "linkage": "static",
-      "definition_form": "function",
-      "module": "app"
-    },
-    {
-      "id": "firmware/src/app/screen_panel.c:682:snapshot",
-      "name": "snapshot",
       "path": "firmware/src/app/screen_panel.c",
       "line": 682,
       "linkage": "static",
@@ -1107,19 +1125,37 @@
       "module": "app"
     },
     {
-      "id": "firmware/src/app/screen_panel.c:801:refresh_display",
-      "name": "refresh_display",
+      "id": "firmware/src/app/screen_panel.c:707:blocking_reason",
+      "name": "blocking_reason",
       "path": "firmware/src/app/screen_panel.c",
-      "line": 801,
+      "line": 707,
       "linkage": "static",
       "definition_form": "function",
       "module": "app"
     },
     {
-      "id": "firmware/src/app/screen_panel.c:828:screen_panel_run",
+      "id": "firmware/src/app/screen_panel.c:719:snapshot",
+      "name": "snapshot",
+      "path": "firmware/src/app/screen_panel.c",
+      "line": 719,
+      "linkage": "static",
+      "definition_form": "function",
+      "module": "app"
+    },
+    {
+      "id": "firmware/src/app/screen_panel.c:840:refresh_display",
+      "name": "refresh_display",
+      "path": "firmware/src/app/screen_panel.c",
+      "line": 840,
+      "linkage": "static",
+      "definition_form": "function",
+      "module": "app"
+    },
+    {
+      "id": "firmware/src/app/screen_panel.c:867:screen_panel_run",
       "name": "screen_panel_run",
       "path": "firmware/src/app/screen_panel.c",
-      "line": 828,
+      "line": 867,
       "linkage": "external",
       "definition_form": "function",
       "module": "app"
@@ -1341,8 +1377,8 @@
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:17:tolerance",
-      "name": "tolerance",
+      "id": "firmware/src/core/power.c:17:minimum",
+      "name": "minimum",
       "path": "firmware/src/core/power.c",
       "line": 17,
       "linkage": "static",
@@ -1350,217 +1386,271 @@
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:19:root",
+      "id": "firmware/src/core/power.c:18:tolerance",
+      "name": "tolerance",
+      "path": "firmware/src/core/power.c",
+      "line": 18,
+      "linkage": "static",
+      "definition_form": "function",
+      "module": "core"
+    },
+    {
+      "id": "firmware/src/core/power.c:20:root",
       "name": "root",
       "path": "firmware/src/core/power.c",
-      "line": 19,
+      "line": 20,
       "linkage": "static",
       "definition_form": "function",
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:31:primary_amplitude",
+      "id": "firmware/src/core/power.c:32:primary_amplitude",
       "name": "primary_amplitude",
       "path": "firmware/src/core/power.c",
-      "line": 31,
+      "line": 32,
       "linkage": "static",
       "definition_form": "function",
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:38:power_drive_limit",
+      "id": "firmware/src/core/power.c:39:power_drive_limit",
       "name": "power_drive_limit",
       "path": "firmware/src/core/power.c",
-      "line": 38,
+      "line": 39,
       "linkage": "external",
       "definition_form": "function",
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:40:requested_power",
+      "id": "firmware/src/core/power.c:41:requested_power",
       "name": "requested_power",
       "path": "firmware/src/core/power.c",
-      "line": 40,
+      "line": 41,
       "linkage": "static",
       "definition_form": "function",
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:47:power_feedforward",
+      "id": "firmware/src/core/power.c:48:voltage_code",
+      "name": "voltage_code",
+      "path": "firmware/src/core/power.c",
+      "line": 48,
+      "linkage": "static",
+      "definition_form": "function",
+      "module": "core"
+    },
+    {
+      "id": "firmware/src/core/power.c:55:power_feedforward",
       "name": "power_feedforward",
       "path": "firmware/src/core/power.c",
-      "line": 47,
+      "line": 55,
       "linkage": "external",
       "definition_form": "function",
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:56:capacity",
+      "id": "firmware/src/core/power.c:61:starting_code",
+      "name": "starting_code",
+      "path": "firmware/src/core/power.c",
+      "line": 61,
+      "linkage": "static",
+      "definition_form": "function",
+      "module": "core"
+    },
+    {
+      "id": "firmware/src/core/power.c:72:capacity",
       "name": "capacity",
       "path": "firmware/src/core/power.c",
-      "line": 56,
+      "line": 72,
       "linkage": "static",
       "definition_form": "function",
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:64:attainable",
+      "id": "firmware/src/core/power.c:80:attainable",
       "name": "attainable",
       "path": "firmware/src/core/power.c",
-      "line": 64,
+      "line": 80,
       "linkage": "static",
       "definition_form": "function",
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:71:closest",
+      "id": "firmware/src/core/power.c:87:closest",
       "name": "closest",
       "path": "firmware/src/core/power.c",
-      "line": 71,
+      "line": 87,
       "linkage": "static",
       "definition_form": "function",
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:78:stable_range",
+      "id": "firmware/src/core/power.c:94:stable_range",
       "name": "stable_range",
       "path": "firmware/src/core/power.c",
-      "line": 78,
+      "line": 94,
       "linkage": "static",
       "definition_form": "function",
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:85:choose_range",
+      "id": "firmware/src/core/power.c:101:choose_range",
       "name": "choose_range",
       "path": "firmware/src/core/power.c",
-      "line": 85,
+      "line": 101,
       "linkage": "static",
       "definition_form": "function",
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:96:power_init",
+      "id": "firmware/src/core/power.c:112:power_init",
       "name": "power_init",
       "path": "firmware/src/core/power.c",
-      "line": 96,
+      "line": 112,
       "linkage": "external",
       "definition_form": "function",
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:103:power_fail",
+      "id": "firmware/src/core/power.c:119:power_fail",
       "name": "power_fail",
       "path": "firmware/src/core/power.c",
-      "line": 103,
+      "line": 119,
       "linkage": "external",
       "definition_form": "function",
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:118:cancel",
+      "id": "firmware/src/core/power.c:134:cancel",
       "name": "cancel",
       "path": "firmware/src/core/power.c",
-      "line": 118,
+      "line": 134,
       "linkage": "static",
       "definition_form": "function",
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:126:select_output",
+      "id": "firmware/src/core/power.c:142:select_output",
       "name": "select_output",
       "path": "firmware/src/core/power.c",
-      "line": 126,
+      "line": 142,
       "linkage": "static",
       "definition_form": "function",
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:138:begin",
+      "id": "firmware/src/core/power.c:154:begin",
       "name": "begin",
       "path": "firmware/src/core/power.c",
-      "line": 138,
+      "line": 154,
       "linkage": "static",
       "definition_form": "function",
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:168:power_start",
+      "id": "firmware/src/core/power.c:185:power_start",
       "name": "power_start",
       "path": "firmware/src/core/power.c",
-      "line": 168,
+      "line": 185,
       "linkage": "external",
       "definition_form": "function",
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:173:power_start_current",
+      "id": "firmware/src/core/power.c:190:power_start_current",
       "name": "power_start_current",
       "path": "firmware/src/core/power.c",
-      "line": 173,
+      "line": 190,
       "linkage": "external",
       "definition_form": "function",
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:178:power_stop",
+      "id": "firmware/src/core/power.c:195:power_stop",
       "name": "power_stop",
       "path": "firmware/src/core/power.c",
-      "line": 178,
+      "line": 195,
       "linkage": "external",
       "definition_form": "function",
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:190:switch_range",
+      "id": "firmware/src/core/power.c:207:switch_range",
       "name": "switch_range",
       "path": "firmware/src/core/power.c",
-      "line": 190,
+      "line": 207,
       "linkage": "static",
       "definition_form": "function",
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:204:consistent",
+      "id": "firmware/src/core/power.c:222:consistent",
       "name": "consistent",
       "path": "firmware/src/core/power.c",
-      "line": 204,
+      "line": 222,
       "linkage": "static",
       "definition_form": "function",
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:211:measure_load",
+      "id": "firmware/src/core/power.c:230:voltage_floor",
+      "name": "voltage_floor",
+      "path": "firmware/src/core/power.c",
+      "line": 230,
+      "linkage": "static",
+      "definition_form": "function",
+      "module": "core"
+    },
+    {
+      "id": "firmware/src/core/power.c:236:current_floor",
+      "name": "current_floor",
+      "path": "firmware/src/core/power.c",
+      "line": 236,
+      "linkage": "static",
+      "definition_form": "function",
+      "module": "core"
+    },
+    {
+      "id": "firmware/src/core/power.c:243:stalled",
+      "name": "stalled",
+      "path": "firmware/src/core/power.c",
+      "line": 243,
+      "linkage": "static",
+      "definition_form": "function",
+      "module": "core"
+    },
+    {
+      "id": "firmware/src/core/power.c:255:measure_load",
       "name": "measure_load",
       "path": "firmware/src/core/power.c",
-      "line": 211,
+      "line": 255,
       "linkage": "static",
       "definition_form": "function",
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:232:probe",
+      "id": "firmware/src/core/power.c:275:probe",
       "name": "probe",
       "path": "firmware/src/core/power.c",
-      "line": 232,
+      "line": 275,
       "linkage": "static",
       "definition_form": "function",
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:307:regulate",
+      "id": "firmware/src/core/power.c:359:regulate",
       "name": "regulate",
       "path": "firmware/src/core/power.c",
-      "line": 307,
+      "line": 359,
       "linkage": "static",
       "definition_form": "function",
       "module": "core"
     },
     {
-      "id": "firmware/src/core/power.c:367:power_poll",
+      "id": "firmware/src/core/power.c:428:power_poll",
       "name": "power_poll",
       "path": "firmware/src/core/power.c",
-      "line": 367,
+      "line": 428,
       "linkage": "external",
       "definition_form": "function",
       "module": "core"
@@ -2790,19 +2880,19 @@
       "module": "ui"
     },
     {
-      "id": "firmware/src/ui/view.c:265:view_reset",
+      "id": "firmware/src/ui/view.c:268:view_reset",
       "name": "view_reset",
       "path": "firmware/src/ui/view.c",
-      "line": 265,
+      "line": 268,
       "linkage": "external",
       "definition_form": "function",
       "module": "ui"
     },
     {
-      "id": "firmware/src/ui/view.c:272:view_refresh",
+      "id": "firmware/src/ui/view.c:275:view_refresh",
       "name": "view_refresh",
       "path": "firmware/src/ui/view.c",
-      "line": 272,
+      "line": 275,
       "linkage": "external",
       "definition_form": "function",
       "module": "ui"
@@ -3487,389 +3577,454 @@
       "line": 56
     },
     {
-      "caller": "firmware/src/app/output.c:107:output_init",
+      "caller": "firmware/src/app/output.c:118:select_range",
+      "callee": "firmware/src/app/output.c:94:select_path",
+      "line": 121
+    },
+    {
+      "caller": "firmware/src/app/output.c:124:select_debug",
+      "callee": "firmware/src/app/output.c:94:select_path",
+      "line": 127
+    },
+    {
+      "caller": "firmware/src/app/output.c:130:start_signal",
+      "callee": "firmware/src/platform/signal_io.c:263:signal_io_start",
+      "line": 130
+    },
+    {
+      "caller": "firmware/src/app/output.c:131:level",
+      "callee": "firmware/src/platform/dds_io.c:461:dds_io_set_amplitude",
+      "line": 131
+    },
+    {
+      "caller": "firmware/src/app/output.c:142:protection",
+      "callee": "firmware/src/platform/signal_io.c:52:signal_io_fault",
+      "line": 148
+    },
+    {
+      "caller": "firmware/src/app/output.c:142:protection",
       "callee": "firmware/src/platform/board_io.c:51:board_io_ksafe",
-      "line": 114
+      "line": 149
     },
     {
-      "caller": "firmware/src/app/output.c:107:output_init",
-      "callee": "firmware/src/core/power.c:96:power_init",
-      "line": 115
+      "caller": "firmware/src/app/output.c:152:output_init",
+      "callee": "firmware/src/platform/board_io.c:51:board_io_ksafe",
+      "line": 159
     },
     {
-      "caller": "firmware/src/app/output.c:107:output_init",
+      "caller": "firmware/src/app/output.c:152:output_init",
+      "callee": "firmware/src/core/power.c:112:power_init",
+      "line": 160
+    },
+    {
+      "caller": "firmware/src/app/output.c:152:output_init",
       "callee": "firmware/src/core/bench.c:12:bench_init",
-      "line": 118
+      "line": 163
     },
     {
-      "caller": "firmware/src/app/output.c:107:output_init",
+      "caller": "firmware/src/app/output.c:152:output_init",
       "callee": "firmware/src/platform/signal_io.c:215:signal_io_init",
-      "line": 120
+      "line": 165
     },
     {
-      "caller": "firmware/src/app/output.c:107:output_init",
+      "caller": "firmware/src/app/output.c:152:output_init",
       "callee": "firmware/src/platform/signal_io.c:278:signal_io_stop",
-      "line": 122
-    },
-    {
-      "caller": "firmware/src/app/output.c:107:output_init",
-      "callee": "firmware/src/platform/relay_io.c:79:relay_io_select",
-      "line": 123
-    },
-    {
-      "caller": "firmware/src/app/output.c:107:output_init",
-      "callee": "firmware/src/platform/relay_io.c:58:relay_io_check",
-      "line": 124
-    },
-    {
-      "caller": "firmware/src/app/output.c:107:output_init",
-      "callee": "firmware/src/platform/board_io.c:175:board_io_clear_protection",
-      "line": 125
-    },
-    {
-      "caller": "firmware/src/app/output.c:107:output_init",
-      "callee": "firmware/src/platform/signal_io.c:52:signal_io_fault",
-      "line": 142
-    },
-    {
-      "caller": "firmware/src/app/output.c:107:output_init",
-      "callee": "firmware/src/platform/signal_io.c:278:signal_io_stop",
-      "line": 143
-    },
-    {
-      "caller": "firmware/src/app/output.c:154:output_inputs",
-      "callee": "firmware/src/app/output.c:42:panel_allows_output",
-      "line": 161
-    },
-    {
-      "caller": "firmware/src/app/output.c:154:output_inputs",
-      "callee": "firmware/src/platform/signal_io.c:52:signal_io_fault",
       "line": 167
     },
     {
-      "caller": "firmware/src/app/output.c:154:output_inputs",
-      "callee": "firmware/src/platform/board_io.c:51:board_io_ksafe",
+      "caller": "firmware/src/app/output.c:152:output_init",
+      "callee": "firmware/src/platform/relay_io.c:79:relay_io_select",
       "line": 168
     },
     {
-      "caller": "firmware/src/app/output.c:174:queue_start",
-      "callee": "firmware/src/app/output.c:42:panel_allows_output",
-      "line": 180
-    },
-    {
-      "caller": "firmware/src/app/output.c:194:output_start",
-      "callee": "firmware/src/app/output.c:174:queue_start",
-      "line": 196
-    },
-    {
-      "caller": "firmware/src/app/output.c:199:output_start_current",
-      "callee": "firmware/src/app/output.c:174:queue_start",
-      "line": 201
-    },
-    {
-      "caller": "firmware/src/app/output.c:205:output_debug",
-      "callee": "firmware/src/core/bench.c:73:bench_amplitude_valid",
-      "line": 208
-    },
-    {
-      "caller": "firmware/src/app/output.c:205:output_debug",
-      "callee": "firmware/src/app/output.c:42:panel_allows_output",
-      "line": 212
-    },
-    {
-      "caller": "firmware/src/app/output.c:260:output_shutdown",
-      "callee": "firmware/src/platform/signal_io.c:52:signal_io_fault",
-      "line": 268
-    },
-    {
-      "caller": "firmware/src/app/output.c:260:output_shutdown",
-      "callee": "firmware/src/platform/board_io.c:51:board_io_ksafe",
-      "line": 269
-    },
-    {
-      "caller": "firmware/src/app/output.c:272:finish_clear",
-      "callee": "firmware/src/app/output.c:59:mute",
-      "line": 275
-    },
-    {
-      "caller": "firmware/src/app/output.c:272:finish_clear",
-      "callee": "firmware/src/platform/relay_io.c:79:relay_io_select",
-      "line": 276
-    },
-    {
-      "caller": "firmware/src/app/output.c:272:finish_clear",
-      "callee": "firmware/src/core/power.c:103:power_fail",
-      "line": 277
-    },
-    {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "callee": "firmware/src/app/output.c:272:finish_clear",
-      "line": 301
-    },
-    {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "callee": "firmware/src/app/output.c:88:cancelled",
-      "line": 301
-    },
-    {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "callee": "firmware/src/app/output.c:272:finish_clear",
-      "line": 302
-    },
-    {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "callee": "firmware/src/app/output.c:272:finish_clear",
-      "line": 308
-    },
-    {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "callee": "firmware/src/app/output.c:59:mute",
-      "line": 309
-    },
-    {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "callee": "firmware/src/platform/relay_io.c:79:relay_io_select",
-      "line": 310
-    },
-    {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "callee": "firmware/src/app/output.c:272:finish_clear",
-      "line": 311
-    },
-    {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
+      "caller": "firmware/src/app/output.c:152:output_init",
       "callee": "firmware/src/platform/relay_io.c:58:relay_io_check",
-      "line": 311
+      "line": 169
     },
     {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
+      "caller": "firmware/src/app/output.c:152:output_init",
       "callee": "firmware/src/platform/board_io.c:175:board_io_clear_protection",
-      "line": 322
+      "line": 170
     },
     {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "callee": "firmware/src/platform/board_io.c:201:board_io_read",
-      "line": 323
+      "caller": "firmware/src/app/output.c:152:output_init",
+      "callee": "firmware/src/platform/signal_io.c:52:signal_io_fault",
+      "line": 187
     },
     {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "callee": "firmware/src/app/output.c:88:cancelled",
-      "line": 325
+      "caller": "firmware/src/app/output.c:152:output_init",
+      "callee": "firmware/src/platform/signal_io.c:278:signal_io_stop",
+      "line": 188
     },
     {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "callee": "firmware/src/platform/signal_io.c:286:signal_io_recover",
-      "line": 325
+      "caller": "firmware/src/app/output.c:199:output_inputs",
+      "callee": "firmware/src/app/output.c:44:panel_blocked",
+      "line": 206
     },
     {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "callee": "firmware/src/app/output.c:272:finish_clear",
+      "caller": "firmware/src/app/output.c:199:output_inputs",
+      "callee": "firmware/src/platform/signal_io.c:52:signal_io_fault",
+      "line": 211
+    },
+    {
+      "caller": "firmware/src/app/output.c:199:output_inputs",
+      "callee": "firmware/src/platform/board_io.c:51:board_io_ksafe",
+      "line": 219
+    },
+    {
+      "caller": "firmware/src/app/output.c:225:queue_start",
+      "callee": "firmware/src/app/output.c:44:panel_blocked",
+      "line": 231
+    },
+    {
+      "caller": "firmware/src/app/output.c:245:output_start",
+      "callee": "firmware/src/app/output.c:225:queue_start",
+      "line": 247
+    },
+    {
+      "caller": "firmware/src/app/output.c:250:output_start_current",
+      "callee": "firmware/src/app/output.c:225:queue_start",
+      "line": 252
+    },
+    {
+      "caller": "firmware/src/app/output.c:256:output_debug",
+      "callee": "firmware/src/core/bench.c:73:bench_amplitude_valid",
+      "line": 259
+    },
+    {
+      "caller": "firmware/src/app/output.c:256:output_debug",
+      "callee": "firmware/src/app/output.c:44:panel_blocked",
+      "line": 263
+    },
+    {
+      "caller": "firmware/src/app/output.c:311:output_shutdown",
+      "callee": "firmware/src/platform/signal_io.c:52:signal_io_fault",
+      "line": 319
+    },
+    {
+      "caller": "firmware/src/app/output.c:311:output_shutdown",
+      "callee": "firmware/src/platform/board_io.c:51:board_io_ksafe",
+      "line": 320
+    },
+    {
+      "caller": "firmware/src/app/output.c:323:finish_clear",
+      "callee": "firmware/src/app/output.c:85:mute",
+      "line": 326
+    },
+    {
+      "caller": "firmware/src/app/output.c:323:finish_clear",
+      "callee": "firmware/src/platform/relay_io.c:79:relay_io_select",
       "line": 327
     },
     {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "callee": "firmware/src/app/output.c:272:finish_clear",
-      "line": 332
+      "caller": "firmware/src/app/output.c:323:finish_clear",
+      "callee": "firmware/src/core/power.c:119:power_fail",
+      "line": 328
     },
     {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "callee": "firmware/src/app/output.c:272:finish_clear",
-      "line": 338
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "callee": "firmware/src/app/output.c:133:cancelled",
+      "line": 352
     },
     {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "callee": "firmware/src/platform/signal_io.c:67:signal_io_failed",
-      "line": 338
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "callee": "firmware/src/app/output.c:323:finish_clear",
+      "line": 352
     },
     {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "callee": "firmware/src/app/output.c:272:finish_clear",
-      "line": 350
-    },
-    {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "callee": "firmware/src/platform/relay_io.c:58:relay_io_check",
-      "line": 350
-    },
-    {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "callee": "firmware/src/platform/signal_io.c:67:signal_io_failed",
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "callee": "firmware/src/app/output.c:323:finish_clear",
       "line": 353
     },
     {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "callee": "firmware/src/core/power.c:96:power_init",
-      "line": 356
-    },
-    {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "callee": "firmware/src/core/bench.c:12:bench_init",
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "callee": "firmware/src/app/output.c:323:finish_clear",
       "line": 359
     },
     {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "callee": "firmware/src/app/output.c:272:finish_clear",
-      "line": 363
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "callee": "firmware/src/app/output.c:85:mute",
+      "line": 360
     },
     {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "callee": "firmware/src/app/output.c:272:finish_clear",
-      "line": 364
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "callee": "firmware/src/platform/relay_io.c:79:relay_io_select",
+      "line": 361
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "callee": "firmware/src/app/output.c:323:finish_clear",
+      "line": 362
+    },
+    {
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "callee": "firmware/src/platform/relay_io.c:58:relay_io_check",
+      "line": 362
+    },
+    {
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "callee": "firmware/src/platform/board_io.c:175:board_io_clear_protection",
+      "line": 373
+    },
+    {
+      "caller": "firmware/src/app/output.c:341:clear_poll",
       "callee": "firmware/src/platform/board_io.c:201:board_io_read",
+      "line": 374
+    },
+    {
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "callee": "firmware/src/app/output.c:133:cancelled",
       "line": 376
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
-      "callee": "firmware/src/platform/signal_io.c:338:signal_io_poll",
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "callee": "firmware/src/platform/signal_io.c:286:signal_io_recover",
+      "line": 376
+    },
+    {
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "callee": "firmware/src/app/output.c:323:finish_clear",
       "line": 378
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
-      "callee": "firmware/src/platform/board_io.c:68:board_io_has_supply_contacts",
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "callee": "firmware/src/app/output.c:323:finish_clear",
+      "line": 379
+    },
+    {
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "callee": "firmware/src/app/output.c:323:finish_clear",
+      "line": 385
+    },
+    {
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "callee": "firmware/src/platform/signal_io.c:67:signal_io_failed",
+      "line": 385
+    },
+    {
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "callee": "firmware/src/app/output.c:323:finish_clear",
+      "line": 397
+    },
+    {
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "callee": "firmware/src/platform/relay_io.c:58:relay_io_check",
+      "line": 397
+    },
+    {
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "callee": "firmware/src/platform/signal_io.c:67:signal_io_failed",
+      "line": 400
+    },
+    {
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "callee": "firmware/src/core/power.c:112:power_init",
+      "line": 405
+    },
+    {
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "callee": "firmware/src/core/bench.c:12:bench_init",
+      "line": 408
+    },
+    {
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "callee": "firmware/src/app/output.c:323:finish_clear",
       "line": 412
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
-      "callee": "firmware/src/platform/board_io.c:64:board_io_has_coil_monitor",
-      "line": 417
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "callee": "firmware/src/app/output.c:323:finish_clear",
+      "line": 413
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
-      "callee": "firmware/src/platform/signal_io.c:67:signal_io_failed",
-      "line": 422
+      "caller": "firmware/src/app/output.c:417:wait_quiet",
+      "callee": "firmware/src/app/output.c:76:check_quiet",
+      "line": 419
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
-      "callee": "firmware/src/core/bench.c:19:bench_fail",
-      "line": 450
+      "caller": "firmware/src/app/output.c:423:run",
+      "callee": "firmware/src/platform/board_io.c:201:board_io_read",
+      "line": 432
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
-      "callee": "firmware/src/core/power.c:103:power_fail",
-      "line": 452
+      "caller": "firmware/src/app/output.c:423:run",
+      "callee": "firmware/src/platform/signal_io.c:338:signal_io_poll",
+      "line": 434
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
-      "callee": "firmware/src/app/output.c:290:clear_poll",
-      "line": 457
+      "caller": "firmware/src/app/output.c:423:run",
+      "callee": "firmware/src/app/output.c:44:panel_blocked",
+      "line": 438
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
-      "callee": "firmware/src/core/bench.c:46:bench_stop",
-      "line": 461
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "callee": "firmware/src/core/bench.c:56:bench_start",
-      "line": 464
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "callee": "firmware/src/core/bench.c:81:bench_poll",
+      "caller": "firmware/src/app/output.c:423:run",
+      "callee": "firmware/src/platform/board_io.c:68:board_io_has_supply_contacts",
       "line": 466
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
-      "callee": "firmware/src/core/power.c:178:power_stop",
-      "line": 469
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "callee": "firmware/src/core/power.c:173:power_start_current",
+      "caller": "firmware/src/app/output.c:423:run",
+      "callee": "firmware/src/platform/board_io.c:64:board_io_has_coil_monitor",
       "line": 471
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
-      "callee": "firmware/src/core/power.c:168:power_start",
-      "line": 472
+      "caller": "firmware/src/app/output.c:423:run",
+      "callee": "firmware/src/platform/signal_io.c:67:signal_io_failed",
+      "line": 476
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
-      "callee": "firmware/src/core/power.c:367:power_poll",
-      "line": 474
+      "caller": "firmware/src/app/output.c:423:run",
+      "callee": "firmware/src/core/bench.c:19:bench_fail",
+      "line": 501
     },
     {
-      "caller": "firmware/src/app/output.c:59:mute",
+      "caller": "firmware/src/app/output.c:423:run",
+      "callee": "firmware/src/core/power.c:119:power_fail",
+      "line": 503
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "callee": "firmware/src/app/output.c:71:fresh_sample",
+      "line": 505
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "callee": "firmware/src/app/output.c:341:clear_poll",
+      "line": 508
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "callee": "firmware/src/core/bench.c:46:bench_stop",
+      "line": 512
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "callee": "firmware/src/core/bench.c:56:bench_start",
+      "line": 515
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "callee": "firmware/src/app/output.c:133:cancelled",
+      "line": 520
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "callee": "firmware/src/app/output.c:417:wait_quiet",
+      "line": 522
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "callee": "firmware/src/core/bench.c:19:bench_fail",
+      "line": 523
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "callee": "firmware/src/core/bench.c:81:bench_poll",
+      "line": 524
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "callee": "firmware/src/core/power.c:195:power_stop",
+      "line": 528
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "callee": "firmware/src/core/power.c:190:power_start_current",
+      "line": 530
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "callee": "firmware/src/core/power.c:185:power_start",
+      "line": 531
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "callee": "firmware/src/app/output.c:133:cancelled",
+      "line": 534
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "callee": "firmware/src/app/output.c:417:wait_quiet",
+      "line": 536
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "callee": "firmware/src/core/power.c:119:power_fail",
+      "line": 537
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "callee": "firmware/src/core/power.c:428:power_poll",
+      "line": 538
+    },
+    {
+      "caller": "firmware/src/app/output.c:76:check_quiet",
+      "callee": "firmware/src/app/output.c:71:fresh_sample",
+      "line": 79
+    },
+    {
+      "caller": "firmware/src/app/output.c:85:mute",
       "callee": "firmware/src/platform/signal_io.c:278:signal_io_stop",
-      "line": 62
+      "line": 88
     },
     {
-      "caller": "firmware/src/app/output.c:59:mute",
+      "caller": "firmware/src/app/output.c:85:mute",
       "callee": "firmware/src/platform/board_io.c:51:board_io_ksafe",
-      "line": 63
+      "line": 89
     },
     {
-      "caller": "firmware/src/app/output.c:66:select_path",
+      "caller": "firmware/src/app/output.c:94:select_path",
       "callee": "firmware/src/platform/board_io.c:51:board_io_ksafe",
-      "line": 69
+      "line": 97
     },
     {
-      "caller": "firmware/src/app/output.c:66:select_path",
-      "callee": "firmware/src/platform/signal_io.c:67:signal_io_failed",
-      "line": 70
-    },
-    {
-      "caller": "firmware/src/app/output.c:66:select_path",
+      "caller": "firmware/src/app/output.c:94:select_path",
       "callee": "firmware/src/platform/relay_io.c:79:relay_io_select",
-      "line": 71
+      "line": 99
     },
     {
-      "caller": "firmware/src/app/output.c:66:select_path",
-      "callee": "firmware/src/platform/board_io.c:51:board_io_ksafe",
-      "line": 72
+      "caller": "firmware/src/app/output.c:94:select_path",
+      "callee": "firmware/src/app/output.c:76:check_quiet",
+      "line": 101
     },
     {
-      "caller": "firmware/src/app/output.c:66:select_path",
-      "callee": "firmware/src/app/output.c:42:panel_allows_output",
-      "line": 74
-    },
-    {
-      "caller": "firmware/src/app/output.c:66:select_path",
+      "caller": "firmware/src/app/output.c:94:select_path",
       "callee": "firmware/src/platform/signal_io.c:67:signal_io_failed",
-      "line": 74
-    },
-    {
-      "caller": "firmware/src/app/output.c:66:select_path",
-      "callee": "firmware/src/platform/board_io.c:51:board_io_ksafe",
-      "line": 76
-    },
-    {
-      "caller": "firmware/src/app/output.c:66:select_path",
-      "callee": "firmware/src/platform/relay_io.c:79:relay_io_select",
-      "line": 78
-    },
-    {
-      "caller": "firmware/src/app/output.c:81:select_range",
-      "callee": "firmware/src/app/output.c:66:select_path",
-      "line": 81
-    },
-    {
-      "caller": "firmware/src/app/output.c:83:select_debug",
-      "callee": "firmware/src/app/output.c:66:select_path",
-      "line": 83
-    },
-    {
-      "caller": "firmware/src/app/output.c:85:start_signal",
-      "callee": "firmware/src/platform/signal_io.c:263:signal_io_start",
-      "line": 85
-    },
-    {
-      "caller": "firmware/src/app/output.c:86:level",
-      "callee": "firmware/src/platform/dds_io.c:461:dds_io_set_amplitude",
-      "line": 86
-    },
-    {
-      "caller": "firmware/src/app/output.c:97:protection",
-      "callee": "firmware/src/platform/signal_io.c:52:signal_io_fault",
-      "line": 103
-    },
-    {
-      "caller": "firmware/src/app/output.c:97:protection",
-      "callee": "firmware/src/platform/board_io.c:51:board_io_ksafe",
       "line": 104
+    },
+    {
+      "caller": "firmware/src/app/output.c:94:select_path",
+      "callee": "firmware/src/platform/relay_io.c:79:relay_io_select",
+      "line": 105
+    },
+    {
+      "caller": "firmware/src/app/output.c:94:select_path",
+      "callee": "firmware/src/platform/board_io.c:51:board_io_ksafe",
+      "line": 106
+    },
+    {
+      "caller": "firmware/src/app/output.c:94:select_path",
+      "callee": "firmware/src/app/output.c:44:panel_blocked",
+      "line": 109
+    },
+    {
+      "caller": "firmware/src/app/output.c:94:select_path",
+      "callee": "firmware/src/app/output.c:76:check_quiet",
+      "line": 110
+    },
+    {
+      "caller": "firmware/src/app/output.c:94:select_path",
+      "callee": "firmware/src/platform/signal_io.c:67:signal_io_failed",
+      "line": 112
+    },
+    {
+      "caller": "firmware/src/app/output.c:94:select_path",
+      "callee": "firmware/src/platform/board_io.c:51:board_io_ksafe",
+      "line": 113
+    },
+    {
+      "caller": "firmware/src/app/output.c:94:select_path",
+      "callee": "firmware/src/platform/relay_io.c:79:relay_io_select",
+      "line": 115
     },
     {
       "caller": "firmware/src/app/screen_bridge.c:21:screen_bridge_run",
@@ -3917,574 +4072,594 @@
       "line": 16
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:124:request_stop",
-      "callee": "firmware/src/app/output.c:244:output_stop",
-      "line": 127
+      "caller": "firmware/src/app/screen_panel.c:127:request_stop",
+      "callee": "firmware/src/app/output.c:295:output_stop",
+      "line": 130
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:124:request_stop",
+      "caller": "firmware/src/app/screen_panel.c:127:request_stop",
       "callee": "firmware/src/app/dds_bench.c:85:dds_bench_request_stop",
-      "line": 129
+      "line": 132
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:133:request_start",
-      "callee": "firmware/src/app/output.c:199:output_start_current",
-      "line": 138
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:133:request_start",
-      "callee": "firmware/src/app/output.c:194:output_start",
-      "line": 139
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:133:request_start",
-      "callee": "firmware/src/app/dds_bench.c:54:dds_bench_request_start",
+      "caller": "firmware/src/app/screen_panel.c:136:request_start",
+      "callee": "firmware/src/app/output.c:250:output_start_current",
       "line": 141
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:149:update_output",
-      "callee": "firmware/src/app/output.c:154:output_inputs",
-      "line": 151
+      "caller": "firmware/src/app/screen_panel.c:136:request_start",
+      "callee": "firmware/src/app/output.c:245:output_start",
+      "line": 142
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:149:update_output",
-      "callee": "firmware/src/app/output.c:253:output_snapshot",
+      "caller": "firmware/src/app/screen_panel.c:136:request_start",
+      "callee": "firmware/src/app/dds_bench.c:54:dds_bench_request_start",
+      "line": 144
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:152:update_output",
+      "callee": "firmware/src/app/output.c:199:output_inputs",
       "line": 154
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:149:update_output",
-      "callee": "firmware/src/app/screen_panel.c:241:record_event",
-      "line": 156
+      "caller": "firmware/src/app/screen_panel.c:152:update_output",
+      "callee": "firmware/src/app/output.c:304:output_snapshot",
+      "line": 157
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:149:update_output",
-      "callee": "firmware/src/app/screen_panel.c:241:record_event",
-      "line": 161
+      "caller": "firmware/src/app/screen_panel.c:152:update_output",
+      "callee": "firmware/src/app/screen_panel.c:252:record_event",
+      "line": 159
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:149:update_output",
-      "callee": "firmware/src/app/screen_panel.c:241:record_event",
-      "line": 173
+      "caller": "firmware/src/app/screen_panel.c:152:update_output",
+      "callee": "firmware/src/app/screen_panel.c:252:record_event",
+      "line": 164
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:149:update_output",
-      "callee": "firmware/src/app/screen_panel.c:241:record_event",
-      "line": 180
+      "caller": "firmware/src/app/screen_panel.c:152:update_output",
+      "callee": "firmware/src/app/screen_panel.c:252:record_event",
+      "line": 176
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:149:update_output",
+      "caller": "firmware/src/app/screen_panel.c:152:update_output",
+      "callee": "firmware/src/app/screen_panel.c:252:record_event",
+      "line": 183
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:152:update_output",
       "callee": "firmware/src/ui/panel.c:51:panel_range_ohm",
-      "line": 180
+      "line": 183
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:149:update_output",
+      "caller": "firmware/src/app/screen_panel.c:152:update_output",
       "callee": "firmware/src/ui/panel.c:256:panel_set_output_state",
-      "line": 190
+      "line": 201
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:196:update_dds",
+      "caller": "firmware/src/app/screen_panel.c:207:update_dds",
       "callee": "firmware/src/app/dds_bench.c:300:dds_bench_poll",
-      "line": 206
+      "line": 217
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:196:update_dds",
+      "caller": "firmware/src/app/screen_panel.c:207:update_dds",
       "callee": "firmware/src/app/dds_bench.c:234:dds_bench_stop",
-      "line": 210
+      "line": 221
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:196:update_dds",
+      "caller": "firmware/src/app/screen_panel.c:207:update_dds",
       "callee": "firmware/src/app/dds_bench.c:133:dds_bench_snapshot",
-      "line": 216
+      "line": 227
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:196:update_dds",
-      "callee": "firmware/src/app/screen_panel.c:241:record_event",
-      "line": 218
+      "caller": "firmware/src/app/screen_panel.c:207:update_dds",
+      "callee": "firmware/src/app/screen_panel.c:252:record_event",
+      "line": 229
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:196:update_dds",
-      "callee": "firmware/src/app/screen_panel.c:241:record_event",
-      "line": 222
+      "caller": "firmware/src/app/screen_panel.c:207:update_dds",
+      "callee": "firmware/src/app/screen_panel.c:252:record_event",
+      "line": 233
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:196:update_dds",
+      "caller": "firmware/src/app/screen_panel.c:207:update_dds",
       "callee": "firmware/src/ui/panel.c:256:panel_set_output_state",
-      "line": 226
+      "line": 237
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:232:scroll_log",
+      "caller": "firmware/src/app/screen_panel.c:243:scroll_log",
       "callee": "firmware/src/core/event_log.c:45:event_log_count",
-      "line": 234
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:241:record_event",
-      "callee": "firmware/src/core/event_log.c:11:event_log_add",
-      "line": 243
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:241:record_event",
-      "callee": "firmware/src/app/screen_panel.c:232:scroll_log",
       "line": 245
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:248:update_digital",
+      "caller": "firmware/src/app/screen_panel.c:252:record_event",
+      "callee": "firmware/src/core/event_log.c:11:event_log_add",
+      "line": 254
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:252:record_event",
+      "callee": "firmware/src/app/screen_panel.c:243:scroll_log",
+      "line": 256
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:260:read_battery",
+      "callee": "firmware/src/platform/drs_io.c:76:drs_io_snapshot",
+      "line": 263
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:260:read_battery",
+      "callee": "firmware/src/core/drs.c:59:drs_battery_state",
+      "line": 264
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:268:update_digital",
       "callee": "firmware/src/platform/board_io.c:68:board_io_has_supply_contacts",
-      "line": 255
+      "line": 275
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:248:update_digital",
-      "callee": "firmware/src/app/screen_panel.c:241:record_event",
-      "line": 259
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:267:update_temperature",
-      "callee": "firmware/src/platform/temperature_io.c:203:temperature_io_read",
-      "line": 276
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:267:update_temperature",
-      "callee": "firmware/src/platform/temperature_io.c:71:temperature_io_stop",
+      "caller": "firmware/src/app/screen_panel.c:268:update_digital",
+      "callee": "firmware/src/app/screen_panel.c:252:record_event",
       "line": 279
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:267:update_temperature",
-      "callee": "firmware/src/app/screen_panel.c:241:record_event",
-      "line": 281
+      "caller": "firmware/src/app/screen_panel.c:268:update_digital",
+      "callee": "firmware/src/app/screen_panel.c:260:read_battery",
+      "line": 284
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:267:update_temperature",
-      "callee": "firmware/src/app/screen_panel.c:241:record_event",
-      "line": 289
+      "caller": "firmware/src/app/screen_panel.c:268:update_digital",
+      "callee": "firmware/src/app/screen_panel.c:252:record_event",
+      "line": 286
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:310:encoder_edge",
-      "callee": "firmware/src/app/screen_panel.c:298:read_encoder",
-      "line": 323
+      "caller": "firmware/src/app/screen_panel.c:295:update_temperature",
+      "callee": "firmware/src/platform/temperature_io.c:203:temperature_io_read",
+      "line": 304
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:310:encoder_edge",
+      "caller": "firmware/src/app/screen_panel.c:295:update_temperature",
+      "callee": "firmware/src/platform/temperature_io.c:71:temperature_io_stop",
+      "line": 307
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:295:update_temperature",
+      "callee": "firmware/src/app/screen_panel.c:252:record_event",
+      "line": 309
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:295:update_temperature",
+      "callee": "firmware/src/app/screen_panel.c:252:record_event",
+      "line": 317
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:338:encoder_edge",
+      "callee": "firmware/src/app/screen_panel.c:326:read_encoder",
+      "line": 351
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:338:encoder_edge",
       "callee": "firmware/src/ui/encoder.c:29:encoder_update",
-      "line": 325
+      "line": 353
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:363:start_encoder",
-      "callee": "firmware/src/app/screen_panel.c:298:read_encoder",
-      "line": 397
+      "caller": "firmware/src/app/screen_panel.c:391:start_encoder",
+      "callee": "firmware/src/app/screen_panel.c:326:read_encoder",
+      "line": 425
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:363:start_encoder",
+      "caller": "firmware/src/app/screen_panel.c:391:start_encoder",
       "callee": "firmware/src/ui/encoder.c:6:encoder_init",
-      "line": 399
+      "line": 427
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:408:update_keys",
+      "caller": "firmware/src/app/screen_panel.c:436:update_keys",
       "callee": "firmware/src/ui/panel.c:61:panel_pressed_keys",
-      "line": 411
+      "line": 439
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:408:update_keys",
-      "callee": "firmware/src/app/screen_panel.c:124:request_stop",
-      "line": 443
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:408:update_keys",
-      "callee": "firmware/src/app/screen_panel.c:232:scroll_log",
-      "line": 452
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:408:update_keys",
-      "callee": "firmware/src/ui/panel.c:97:panel_key",
-      "line": 457
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:408:update_keys",
-      "callee": "firmware/src/app/output.c:224:output_clear",
-      "line": 464
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:408:update_keys",
-      "callee": "firmware/src/app/screen_panel.c:241:record_event",
-      "line": 465
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:408:update_keys",
-      "callee": "firmware/src/app/screen_panel.c:124:request_stop",
-      "line": 471
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:408:update_keys",
-      "callee": "firmware/src/app/output.c:205:output_debug",
-      "line": 475
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:408:update_keys",
-      "callee": "firmware/src/ui/panel.c:56:panel_frequency_hz",
-      "line": 475
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:408:update_keys",
-      "callee": "firmware/src/ui/panel.c:11:panel_debug_mvpp",
+      "caller": "firmware/src/app/screen_panel.c:436:update_keys",
+      "callee": "firmware/src/app/screen_panel.c:127:request_stop",
       "line": 476
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:408:update_keys",
-      "callee": "firmware/src/app/screen_panel.c:124:request_stop",
-      "line": 481
+      "caller": "firmware/src/app/screen_panel.c:436:update_keys",
+      "callee": "firmware/src/app/screen_panel.c:127:request_stop",
+      "line": 480
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:408:update_keys",
-      "callee": "firmware/src/app/screen_panel.c:241:record_event",
-      "line": 483
+      "caller": "firmware/src/app/screen_panel.c:436:update_keys",
+      "callee": "firmware/src/app/screen_panel.c:243:scroll_log",
+      "line": 489
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:408:update_keys",
-      "callee": "firmware/src/app/screen_panel.c:124:request_stop",
-      "line": 487
+      "caller": "firmware/src/app/screen_panel.c:436:update_keys",
+      "callee": "firmware/src/ui/panel.c:97:panel_key",
+      "line": 494
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:408:update_keys",
-      "callee": "firmware/src/app/screen_panel.c:133:request_start",
-      "line": 490
+      "caller": "firmware/src/app/screen_panel.c:436:update_keys",
+      "callee": "firmware/src/app/output.c:275:output_clear",
+      "line": 501
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:505:update_inputs",
+      "caller": "firmware/src/app/screen_panel.c:436:update_keys",
+      "callee": "firmware/src/app/screen_panel.c:252:record_event",
+      "line": 502
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:436:update_keys",
+      "callee": "firmware/src/app/screen_panel.c:127:request_stop",
+      "line": 508
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:436:update_keys",
+      "callee": "firmware/src/app/output.c:256:output_debug",
+      "line": 512
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:436:update_keys",
+      "callee": "firmware/src/ui/panel.c:56:panel_frequency_hz",
+      "line": 512
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:436:update_keys",
+      "callee": "firmware/src/ui/panel.c:11:panel_debug_mvpp",
+      "line": 513
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:436:update_keys",
+      "callee": "firmware/src/app/screen_panel.c:127:request_stop",
+      "line": 518
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:436:update_keys",
+      "callee": "firmware/src/app/screen_panel.c:252:record_event",
+      "line": 520
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:436:update_keys",
+      "callee": "firmware/src/app/screen_panel.c:127:request_stop",
+      "line": 524
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:436:update_keys",
+      "callee": "firmware/src/app/screen_panel.c:136:request_start",
+      "line": 527
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:542:update_inputs",
       "callee": "firmware/src/platform/relay_io.c:58:relay_io_check",
-      "line": 517
+      "line": 554
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:505:update_inputs",
+      "caller": "firmware/src/app/screen_panel.c:542:update_inputs",
       "callee": "firmware/src/platform/relay_io.c:70:relay_io_read_panel",
-      "line": 523
+      "line": 560
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:505:update_inputs",
+      "caller": "firmware/src/app/screen_panel.c:542:update_inputs",
       "callee": "firmware/src/platform/board_io.c:201:board_io_read",
-      "line": 525
+      "line": 562
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:505:update_inputs",
-      "callee": "firmware/src/app/screen_panel.c:248:update_digital",
-      "line": 530
+      "caller": "firmware/src/app/screen_panel.c:542:update_inputs",
+      "callee": "firmware/src/app/screen_panel.c:268:update_digital",
+      "line": 567
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:505:update_inputs",
-      "callee": "firmware/src/app/screen_panel.c:124:request_stop",
-      "line": 535
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:505:update_inputs",
-      "callee": "firmware/src/ui/panel.c:297:panel_inputs",
-      "line": 539
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:505:update_inputs",
-      "callee": "firmware/src/app/screen_panel.c:408:update_keys",
-      "line": 541
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:505:update_inputs",
-      "callee": "firmware/src/app/screen_panel.c:232:scroll_log",
-      "line": 546
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:505:update_inputs",
-      "callee": "firmware/src/ui/panel.c:210:panel_rotate",
-      "line": 548
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:567:update_link",
-      "callee": "firmware/src/platform/screen_uart.c:228:screen_uart_check",
+      "caller": "firmware/src/app/screen_panel.c:542:update_inputs",
+      "callee": "firmware/src/app/screen_panel.c:127:request_stop",
       "line": 572
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:567:update_link",
+      "caller": "firmware/src/app/screen_panel.c:542:update_inputs",
+      "callee": "firmware/src/ui/panel.c:297:panel_inputs",
+      "line": 576
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:542:update_inputs",
+      "callee": "firmware/src/app/screen_panel.c:436:update_keys",
+      "line": 578
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:542:update_inputs",
+      "callee": "firmware/src/app/screen_panel.c:243:scroll_log",
+      "line": 583
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:542:update_inputs",
+      "callee": "firmware/src/ui/panel.c:210:panel_rotate",
+      "line": 585
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:604:update_link",
+      "callee": "firmware/src/platform/screen_uart.c:228:screen_uart_check",
+      "line": 609
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:604:update_link",
       "callee": "firmware/src/platform/screen_uart.c:182:screen_uart_read",
-      "line": 579
+      "line": 616
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:567:update_link",
+      "caller": "firmware/src/app/screen_panel.c:604:update_link",
       "callee": "firmware/src/ui/dgus.c:294:dgus_reset",
-      "line": 587
+      "line": 624
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:567:update_link",
+      "caller": "firmware/src/app/screen_panel.c:604:update_link",
       "callee": "firmware/src/ui/dgus.c:276:dgus_feed",
-      "line": 590
+      "line": 627
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:567:update_link",
-      "callee": "firmware/src/app/screen_panel.c:241:record_event",
-      "line": 598
+      "caller": "firmware/src/app/screen_panel.c:604:update_link",
+      "callee": "firmware/src/app/screen_panel.c:252:record_event",
+      "line": 635
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:567:update_link",
-      "callee": "firmware/src/ui/view.c:265:view_reset",
-      "line": 607
+      "caller": "firmware/src/app/screen_panel.c:604:update_link",
+      "callee": "firmware/src/ui/view.c:268:view_reset",
+      "line": 644
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:567:update_link",
-      "callee": "firmware/src/app/screen_panel.c:241:record_event",
-      "line": 615
+      "caller": "firmware/src/app/screen_panel.c:604:update_link",
+      "callee": "firmware/src/app/screen_panel.c:252:record_event",
+      "line": 652
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:567:update_link",
-      "callee": "firmware/src/ui/view.c:265:view_reset",
-      "line": 622
+      "caller": "firmware/src/app/screen_panel.c:604:update_link",
+      "callee": "firmware/src/ui/view.c:268:view_reset",
+      "line": 659
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:567:update_link",
+      "caller": "firmware/src/app/screen_panel.c:604:update_link",
       "callee": "firmware/src/ui/dgus.c:191:dgus_init",
-      "line": 623
+      "line": 660
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:567:update_link",
+      "caller": "firmware/src/app/screen_panel.c:604:update_link",
       "callee": "firmware/src/ui/dgus.c:93:dgus_encode_read",
-      "line": 629
+      "line": 666
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:567:update_link",
+      "caller": "firmware/src/app/screen_panel.c:604:update_link",
       "callee": "firmware/src/ui/dgus.c:294:dgus_reset",
-      "line": 634
+      "line": 671
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:567:update_link",
+      "caller": "firmware/src/app/screen_panel.c:604:update_link",
       "callee": "firmware/src/platform/screen_uart.c:206:screen_uart_write",
-      "line": 637
+      "line": 674
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:645:display_send",
-      "callee": "firmware/src/app/screen_panel.c:505:update_inputs",
-      "line": 648
+      "caller": "firmware/src/app/screen_panel.c:682:display_send",
+      "callee": "firmware/src/app/screen_panel.c:542:update_inputs",
+      "line": 685
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:645:display_send",
+      "caller": "firmware/src/app/screen_panel.c:682:display_send",
       "callee": "firmware/src/platform/screen_uart.c:206:screen_uart_write",
-      "line": 657
+      "line": 694
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:645:display_send",
-      "callee": "firmware/src/app/screen_panel.c:149:update_output",
-      "line": 661
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:645:display_send",
-      "callee": "firmware/src/app/screen_panel.c:196:update_dds",
-      "line": 664
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
-      "callee": "firmware/src/platform/board_io.c:68:board_io_has_supply_contacts",
-      "line": 689
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
-      "callee": "firmware/src/ui/panel.c:250:panel_draft_changed",
-      "line": 693
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
-      "callee": "firmware/src/platform/drs_io.c:76:drs_io_snapshot",
-      "line": 697
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
-      "callee": "firmware/src/core/drs.c:59:drs_battery_state",
+      "caller": "firmware/src/app/screen_panel.c:682:display_send",
+      "callee": "firmware/src/app/screen_panel.c:152:update_output",
       "line": 698
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
+      "caller": "firmware/src/app/screen_panel.c:682:display_send",
+      "callee": "firmware/src/app/screen_panel.c:207:update_dds",
+      "line": 701
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
+      "callee": "firmware/src/platform/board_io.c:68:board_io_has_supply_contacts",
+      "line": 726
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
+      "callee": "firmware/src/ui/panel.c:250:panel_draft_changed",
+      "line": 730
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
+      "callee": "firmware/src/app/screen_panel.c:260:read_battery",
+      "line": 733
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
       "callee": "firmware/src/ui/panel.c:51:panel_range_ohm",
-      "line": 703
+      "line": 738
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
       "callee": "firmware/src/ui/panel.c:56:panel_frequency_hz",
-      "line": 705
+      "line": 740
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
       "callee": "firmware/src/core/event_log.c:45:event_log_count",
-      "line": 712
+      "line": 747
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
       "callee": "firmware/src/core/event_log.c:27:event_log_get",
-      "line": 715
+      "line": 750
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
       "callee": "firmware/src/app/dds_bench.c:133:dds_bench_snapshot",
-      "line": 731
+      "line": 766
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
-      "callee": "firmware/src/app/output.c:253:output_snapshot",
-      "line": 749
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
+      "callee": "firmware/src/app/output.c:304:output_snapshot",
+      "line": 784
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
       "callee": "firmware/src/ui/panel.c:51:panel_range_ohm",
-      "line": 756
+      "line": 792
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
       "callee": "firmware/src/ui/panel.c:56:panel_frequency_hz",
-      "line": 767
+      "line": 803
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
       "callee": "firmware/src/ui/panel.c:11:panel_debug_mvpp",
-      "line": 768
+      "line": 804
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
-      "callee": "firmware/src/app/screen_panel.c:670:blocking_reason",
-      "line": 783
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
+      "callee": "firmware/src/app/screen_panel.c:707:blocking_reason",
+      "line": 822
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:801:refresh_display",
+      "caller": "firmware/src/app/screen_panel.c:840:refresh_display",
       "callee": "firmware/src/ui/dgus.c:66:dgus_encode_write",
-      "line": 811
+      "line": 850
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:801:refresh_display",
-      "callee": "firmware/src/app/screen_panel.c:645:display_send",
-      "line": 817
+      "caller": "firmware/src/app/screen_panel.c:840:refresh_display",
+      "callee": "firmware/src/app/screen_panel.c:682:display_send",
+      "line": 856
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:801:refresh_display",
-      "callee": "firmware/src/app/screen_panel.c:682:snapshot",
-      "line": 823
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:801:refresh_display",
-      "callee": "firmware/src/ui/view.c:272:view_refresh",
-      "line": 824
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
-      "callee": "firmware/src/ui/panel.c:66:panel_init",
-      "line": 832
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
-      "callee": "firmware/src/core/event_log.c:4:event_log_init",
-      "line": 836
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
-      "callee": "firmware/src/ui/dgus.c:191:dgus_init",
-      "line": 839
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
-      "callee": "firmware/src/platform/screen_uart.c:116:screen_uart_init",
-      "line": 842
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
-      "callee": "firmware/src/app/screen_panel.c:363:start_encoder",
-      "line": 845
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
-      "callee": "firmware/src/app/screen_panel.c:241:record_event",
-      "line": 849
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
-      "callee": "firmware/src/app/screen_panel.c:241:record_event",
-      "line": 851
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
-      "callee": "firmware/src/app/output.c:107:output_init",
-      "line": 854
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
-      "callee": "firmware/src/app/screen_panel.c:241:record_event",
-      "line": 857
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
-      "callee": "firmware/src/platform/temperature_io.c:96:temperature_io_init",
+      "caller": "firmware/src/app/screen_panel.c:840:refresh_display",
+      "callee": "firmware/src/app/screen_panel.c:719:snapshot",
       "line": 862
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
-      "callee": "firmware/src/app/screen_panel.c:241:record_event",
-      "line": 866
+      "caller": "firmware/src/app/screen_panel.c:840:refresh_display",
+      "callee": "firmware/src/ui/view.c:275:view_refresh",
+      "line": 863
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
-      "callee": "firmware/src/app/dds_bench.c:210:dds_bench_init",
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
+      "callee": "firmware/src/ui/panel.c:66:panel_init",
       "line": 871
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
-      "callee": "firmware/src/app/screen_panel.c:241:record_event",
-      "line": 876
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
+      "callee": "firmware/src/core/event_log.c:4:event_log_init",
+      "line": 875
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
-      "callee": "firmware/src/app/screen_panel.c:505:update_inputs",
-      "line": 883
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
+      "callee": "firmware/src/ui/dgus.c:191:dgus_init",
+      "line": 878
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
-      "callee": "firmware/src/app/screen_panel.c:267:update_temperature",
-      "line": 886
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
+      "callee": "firmware/src/platform/screen_uart.c:116:screen_uart_init",
+      "line": 881
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
-      "callee": "firmware/src/app/screen_panel.c:567:update_link",
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
+      "callee": "firmware/src/app/screen_panel.c:391:start_encoder",
+      "line": 884
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
+      "callee": "firmware/src/app/screen_panel.c:252:record_event",
+      "line": 888
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
+      "callee": "firmware/src/app/screen_panel.c:252:record_event",
       "line": 890
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
-      "callee": "firmware/src/app/screen_panel.c:196:update_dds",
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
+      "callee": "firmware/src/app/output.c:152:output_init",
       "line": 893
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
-      "callee": "firmware/src/app/screen_panel.c:149:update_output",
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
+      "callee": "firmware/src/app/screen_panel.c:252:record_event",
       "line": 896
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
-      "callee": "firmware/src/app/screen_panel.c:801:refresh_display",
-      "line": 900
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
+      "callee": "firmware/src/platform/temperature_io.c:96:temperature_io_init",
+      "line": 901
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
+      "callee": "firmware/src/app/screen_panel.c:252:record_event",
+      "line": 905
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
+      "callee": "firmware/src/app/dds_bench.c:210:dds_bench_init",
+      "line": 910
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
+      "callee": "firmware/src/app/screen_panel.c:252:record_event",
+      "line": 915
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
+      "callee": "firmware/src/app/screen_panel.c:542:update_inputs",
+      "line": 922
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
+      "callee": "firmware/src/app/screen_panel.c:295:update_temperature",
+      "line": 925
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
+      "callee": "firmware/src/app/screen_panel.c:604:update_link",
+      "line": 929
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
+      "callee": "firmware/src/app/screen_panel.c:207:update_dds",
+      "line": 932
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
+      "callee": "firmware/src/app/screen_panel.c:152:update_output",
+      "line": 935
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
+      "callee": "firmware/src/app/screen_panel.c:840:refresh_display",
+      "line": 939
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
       "callee": "firmware/src/app/dds_bench.c:234:dds_bench_stop",
-      "line": 911
+      "line": 950
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
-      "callee": "firmware/src/app/output.c:260:output_shutdown",
-      "line": 914
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
+      "callee": "firmware/src/app/output.c:311:output_shutdown",
+      "line": 953
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
-      "callee": "firmware/src/app/screen_panel.c:342:stop_encoder",
-      "line": 916
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
+      "callee": "firmware/src/app/screen_panel.c:370:stop_encoder",
+      "line": 955
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
-      "callee": "firmware/src/app/screen_panel.c:241:record_event",
-      "line": 918
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
+      "callee": "firmware/src/app/screen_panel.c:252:record_event",
+      "line": 957
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
       "callee": "firmware/src/platform/temperature_io.c:71:temperature_io_stop",
-      "line": 921
+      "line": 960
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
       "callee": "firmware/src/platform/screen_uart.c:258:screen_uart_stop",
-      "line": 924
+      "line": 963
     },
     {
       "caller": "firmware/src/core/bench.c:34:select_output",
@@ -4627,439 +4802,549 @@
       "line": 91
     },
     {
-      "caller": "firmware/src/core/power.c:118:cancel",
-      "callee": "firmware/src/core/power.c:178:power_stop",
-      "line": 122
+      "caller": "firmware/src/core/power.c:101:choose_range",
+      "callee": "firmware/src/core/power.c:80:attainable",
+      "line": 103
     },
     {
-      "caller": "firmware/src/core/power.c:126:select_output",
-      "callee": "firmware/src/core/power.c:103:power_fail",
-      "line": 129
+      "caller": "firmware/src/core/power.c:101:choose_range",
+      "callee": "firmware/src/core/power.c:87:closest",
+      "line": 104
     },
     {
-      "caller": "firmware/src/core/power.c:126:select_output",
-      "callee": "firmware/src/core/power.c:118:cancel",
-      "line": 135
+      "caller": "firmware/src/core/power.c:101:choose_range",
+      "callee": "firmware/src/core/power.c:94:stable_range",
+      "line": 104
     },
     {
-      "caller": "firmware/src/core/power.c:138:begin",
-      "callee": "firmware/src/core/power.c:103:power_fail",
-      "line": 161
+      "caller": "firmware/src/core/power.c:101:choose_range",
+      "callee": "firmware/src/core/power.c:80:attainable",
+      "line": 105
     },
     {
-      "caller": "firmware/src/core/power.c:138:begin",
-      "callee": "firmware/src/core/power.c:118:cancel",
-      "line": 164
+      "caller": "firmware/src/core/power.c:101:choose_range",
+      "callee": "firmware/src/core/power.c:72:capacity",
+      "line": 107
     },
     {
-      "caller": "firmware/src/core/power.c:168:power_start",
-      "callee": "firmware/src/core/power.c:138:begin",
-      "line": 170
+      "caller": "firmware/src/core/power.c:101:choose_range",
+      "callee": "firmware/src/core/power.c:72:capacity",
+      "line": 107
     },
     {
-      "caller": "firmware/src/core/power.c:173:power_start_current",
-      "callee": "firmware/src/core/power.c:138:begin",
-      "line": 175
+      "caller": "firmware/src/core/power.c:134:cancel",
+      "callee": "firmware/src/core/power.c:195:power_stop",
+      "line": 138
     },
     {
-      "caller": "firmware/src/core/power.c:178:power_stop",
-      "callee": "firmware/src/core/power.c:103:power_fail",
-      "line": 183
+      "caller": "firmware/src/core/power.c:142:select_output",
+      "callee": "firmware/src/core/power.c:119:power_fail",
+      "line": 145
     },
     {
-      "caller": "firmware/src/core/power.c:17:tolerance",
+      "caller": "firmware/src/core/power.c:142:select_output",
+      "callee": "firmware/src/core/power.c:134:cancel",
+      "line": 151
+    },
+    {
+      "caller": "firmware/src/core/power.c:154:begin",
+      "callee": "firmware/src/core/power.c:119:power_fail",
+      "line": 178
+    },
+    {
+      "caller": "firmware/src/core/power.c:154:begin",
+      "callee": "firmware/src/core/power.c:134:cancel",
+      "line": 181
+    },
+    {
+      "caller": "firmware/src/core/power.c:185:power_start",
+      "callee": "firmware/src/core/power.c:154:begin",
+      "line": 187
+    },
+    {
+      "caller": "firmware/src/core/power.c:18:tolerance",
       "callee": "firmware/src/core/power.c:16:maximum",
-      "line": 17
+      "line": 18
     },
     {
-      "caller": "firmware/src/core/power.c:190:switch_range",
-      "callee": "firmware/src/core/power.c:103:power_fail",
+      "caller": "firmware/src/core/power.c:190:power_start_current",
+      "callee": "firmware/src/core/power.c:154:begin",
       "line": 192
     },
     {
-      "caller": "firmware/src/core/power.c:190:switch_range",
-      "callee": "firmware/src/core/power.c:103:power_fail",
-      "line": 193
+      "caller": "firmware/src/core/power.c:195:power_stop",
+      "callee": "firmware/src/core/power.c:119:power_fail",
+      "line": 200
     },
     {
-      "caller": "firmware/src/core/power.c:190:switch_range",
-      "callee": "firmware/src/core/power.c:118:cancel",
-      "line": 201
+      "caller": "firmware/src/core/power.c:207:switch_range",
+      "callee": "firmware/src/core/power.c:119:power_fail",
+      "line": 209
     },
     {
-      "caller": "firmware/src/core/power.c:211:measure_load",
+      "caller": "firmware/src/core/power.c:207:switch_range",
+      "callee": "firmware/src/core/power.c:119:power_fail",
+      "line": 210
+    },
+    {
+      "caller": "firmware/src/core/power.c:207:switch_range",
+      "callee": "firmware/src/core/power.c:134:cancel",
+      "line": 219
+    },
+    {
+      "caller": "firmware/src/core/power.c:230:voltage_floor",
       "callee": "firmware/src/core/power.c:16:maximum",
-      "line": 213
+      "line": 232
     },
     {
-      "caller": "firmware/src/core/power.c:211:measure_load",
+      "caller": "firmware/src/core/power.c:230:voltage_floor",
+      "callee": "firmware/src/core/power.c:17:minimum",
+      "line": 232
+    },
+    {
+      "caller": "firmware/src/core/power.c:230:voltage_floor",
       "callee": "firmware/src/core/power.c:16:maximum",
-      "line": 214
+      "line": 233
     },
     {
-      "caller": "firmware/src/core/power.c:232:probe",
+      "caller": "firmware/src/core/power.c:236:current_floor",
       "callee": "firmware/src/core/power.c:16:maximum",
-      "line": 234
-    },
-    {
-      "caller": "firmware/src/core/power.c:232:probe",
-      "callee": "firmware/src/core/power.c:16:maximum",
-      "line": 235
-    },
-    {
-      "caller": "firmware/src/core/power.c:232:probe",
-      "callee": "firmware/src/core/power.c:16:maximum",
-      "line": 236
-    },
-    {
-      "caller": "firmware/src/core/power.c:232:probe",
-      "callee": "firmware/src/core/power.c:16:maximum",
-      "line": 237
-    },
-    {
-      "caller": "firmware/src/core/power.c:232:probe",
-      "callee": "firmware/src/core/power.c:40:requested_power",
       "line": 238
     },
     {
-      "caller": "firmware/src/core/power.c:232:probe",
-      "callee": "firmware/src/core/power.c:103:power_fail",
-      "line": 242
+      "caller": "firmware/src/core/power.c:236:current_floor",
+      "callee": "firmware/src/core/power.c:17:minimum",
+      "line": 238
     },
     {
-      "caller": "firmware/src/core/power.c:232:probe",
-      "callee": "firmware/src/core/power.c:211:measure_load",
+      "caller": "firmware/src/core/power.c:236:current_floor",
+      "callee": "firmware/src/core/power.c:16:maximum",
+      "line": 239
+    },
+    {
+      "caller": "firmware/src/core/power.c:243:stalled",
+      "callee": "firmware/src/core/power.c:16:maximum",
+      "line": 246
+    },
+    {
+      "caller": "firmware/src/core/power.c:243:stalled",
+      "callee": "firmware/src/core/power.c:16:maximum",
       "line": 247
     },
     {
-      "caller": "firmware/src/core/power.c:232:probe",
-      "callee": "firmware/src/core/power.c:103:power_fail",
-      "line": 248
+      "caller": "firmware/src/core/power.c:255:measure_load",
+      "callee": "firmware/src/core/power.c:230:voltage_floor",
+      "line": 257
     },
     {
-      "caller": "firmware/src/core/power.c:232:probe",
-      "callee": "firmware/src/core/power.c:40:requested_power",
-      "line": 249
+      "caller": "firmware/src/core/power.c:255:measure_load",
+      "callee": "firmware/src/core/power.c:236:current_floor",
+      "line": 257
     },
     {
-      "caller": "firmware/src/core/power.c:232:probe",
-      "callee": "firmware/src/core/power.c:85:choose_range",
-      "line": 249
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:230:voltage_floor",
+      "line": 277
     },
     {
-      "caller": "firmware/src/core/power.c:232:probe",
-      "callee": "firmware/src/core/power.c:204:consistent",
-      "line": 250
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:236:current_floor",
+      "line": 278
     },
     {
-      "caller": "firmware/src/core/power.c:232:probe",
-      "callee": "firmware/src/core/power.c:190:switch_range",
-      "line": 252
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:16:maximum",
+      "line": 279
     },
     {
-      "caller": "firmware/src/core/power.c:232:probe",
-      "callee": "firmware/src/core/power.c:38:power_drive_limit",
-      "line": 262
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:17:minimum",
+      "line": 279
     },
     {
-      "caller": "firmware/src/core/power.c:232:probe",
-      "callee": "firmware/src/core/power.c:78:stable_range",
-      "line": 271
-    },
-    {
-      "caller": "firmware/src/core/power.c:232:probe",
-      "callee": "firmware/src/core/power.c:78:stable_range",
-      "line": 276
-    },
-    {
-      "caller": "firmware/src/core/power.c:232:probe",
-      "callee": "firmware/src/core/power.c:190:switch_range",
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:16:maximum",
       "line": 280
     },
     {
-      "caller": "firmware/src/core/power.c:232:probe",
-      "callee": "firmware/src/core/power.c:204:consistent",
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:17:minimum",
       "line": 280
     },
     {
-      "caller": "firmware/src/core/power.c:232:probe",
-      "callee": "firmware/src/core/power.c:103:power_fail",
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:17:minimum",
       "line": 282
     },
     {
-      "caller": "firmware/src/core/power.c:232:probe",
-      "callee": "firmware/src/core/power.c:47:power_feedforward",
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:119:power_fail",
+      "line": 286
+    },
+    {
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:255:measure_load",
+      "line": 291
+    },
+    {
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:119:power_fail",
+      "line": 292
+    },
+    {
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:101:choose_range",
       "line": 293
     },
     {
-      "caller": "firmware/src/core/power.c:232:probe",
-      "callee": "firmware/src/core/power.c:103:power_fail",
-      "line": 300
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:41:requested_power",
+      "line": 293
     },
     {
-      "caller": "firmware/src/core/power.c:232:probe",
-      "callee": "firmware/src/core/power.c:103:power_fail",
-      "line": 301
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:222:consistent",
+      "line": 294
     },
     {
-      "caller": "firmware/src/core/power.c:232:probe",
-      "callee": "firmware/src/core/power.c:118:cancel",
-      "line": 304
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:207:switch_range",
+      "line": 296
     },
     {
-      "caller": "firmware/src/core/power.c:307:regulate",
-      "callee": "firmware/src/core/power.c:38:power_drive_limit",
-      "line": 309
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:119:power_fail",
+      "line": 307
     },
     {
-      "caller": "firmware/src/core/power.c:307:regulate",
-      "callee": "firmware/src/core/power.c:16:maximum",
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:243:stalled",
+      "line": 307
+    },
+    {
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:119:power_fail",
       "line": 310
     },
     {
-      "caller": "firmware/src/core/power.c:307:regulate",
-      "callee": "firmware/src/core/power.c:16:maximum",
-      "line": 311
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:39:power_drive_limit",
+      "line": 312
     },
     {
-      "caller": "firmware/src/core/power.c:307:regulate",
-      "callee": "firmware/src/core/power.c:16:maximum",
-      "line": 313
-    },
-    {
-      "caller": "firmware/src/core/power.c:307:regulate",
-      "callee": "firmware/src/core/power.c:16:maximum",
-      "line": 314
-    },
-    {
-      "caller": "firmware/src/core/power.c:307:regulate",
-      "callee": "firmware/src/core/power.c:103:power_fail",
-      "line": 315
-    },
-    {
-      "caller": "firmware/src/core/power.c:307:regulate",
-      "callee": "firmware/src/core/power.c:47:power_feedforward",
-      "line": 317
-    },
-    {
-      "caller": "firmware/src/core/power.c:307:regulate",
-      "callee": "firmware/src/core/power.c:40:requested_power",
-      "line": 318
-    },
-    {
-      "caller": "firmware/src/core/power.c:307:regulate",
-      "callee": "firmware/src/core/power.c:16:maximum",
-      "line": 319
-    },
-    {
-      "caller": "firmware/src/core/power.c:307:regulate",
-      "callee": "firmware/src/core/power.c:103:power_fail",
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:94:stable_range",
       "line": 321
     },
     {
-      "caller": "firmware/src/core/power.c:307:regulate",
-      "callee": "firmware/src/core/power.c:19:root",
-      "line": 333
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:94:stable_range",
+      "line": 326
     },
     {
-      "caller": "firmware/src/core/power.c:307:regulate",
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:207:switch_range",
+      "line": 330
+    },
+    {
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:222:consistent",
+      "line": 330
+    },
+    {
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:119:power_fail",
+      "line": 332
+    },
+    {
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:61:starting_code",
+      "line": 343
+    },
+    {
+      "caller": "firmware/src/core/power.c:275:probe",
       "callee": "firmware/src/core/power.c:16:maximum",
-      "line": 338
+      "line": 349
     },
     {
-      "caller": "firmware/src/core/power.c:307:regulate",
-      "callee": "firmware/src/core/power.c:17:tolerance",
-      "line": 338
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:119:power_fail",
+      "line": 352
     },
     {
-      "caller": "firmware/src/core/power.c:307:regulate",
-      "callee": "firmware/src/core/power.c:19:root",
-      "line": 350
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:119:power_fail",
+      "line": 353
     },
     {
-      "caller": "firmware/src/core/power.c:307:regulate",
-      "callee": "firmware/src/core/power.c:103:power_fail",
-      "line": 360
+      "caller": "firmware/src/core/power.c:275:probe",
+      "callee": "firmware/src/core/power.c:134:cancel",
+      "line": 356
     },
     {
-      "caller": "firmware/src/core/power.c:307:regulate",
-      "callee": "firmware/src/core/power.c:118:cancel",
+      "caller": "firmware/src/core/power.c:359:regulate",
+      "callee": "firmware/src/core/power.c:39:power_drive_limit",
+      "line": 361
+    },
+    {
+      "caller": "firmware/src/core/power.c:359:regulate",
+      "callee": "firmware/src/core/power.c:230:voltage_floor",
+      "line": 362
+    },
+    {
+      "caller": "firmware/src/core/power.c:359:regulate",
+      "callee": "firmware/src/core/power.c:236:current_floor",
       "line": 363
     },
     {
-      "caller": "firmware/src/core/power.c:367:power_poll",
-      "callee": "firmware/src/core/power.c:118:cancel",
+      "caller": "firmware/src/core/power.c:359:regulate",
+      "callee": "firmware/src/core/power.c:16:maximum",
+      "line": 370
+    },
+    {
+      "caller": "firmware/src/core/power.c:359:regulate",
+      "callee": "firmware/src/core/power.c:16:maximum",
       "line": 371
     },
     {
-      "caller": "firmware/src/core/power.c:367:power_poll",
-      "callee": "firmware/src/core/power.c:103:power_fail",
+      "caller": "firmware/src/core/power.c:359:regulate",
+      "callee": "firmware/src/core/power.c:119:power_fail",
       "line": 373
     },
     {
-      "caller": "firmware/src/core/power.c:367:power_poll",
-      "callee": "firmware/src/core/power.c:103:power_fail",
+      "caller": "firmware/src/core/power.c:359:regulate",
+      "callee": "firmware/src/core/power.c:16:maximum",
       "line": 377
     },
     {
-      "caller": "firmware/src/core/power.c:367:power_poll",
-      "callee": "firmware/src/core/power.c:103:power_fail",
-      "line": 383
+      "caller": "firmware/src/core/power.c:359:regulate",
+      "callee": "firmware/src/core/power.c:243:stalled",
+      "line": 379
     },
     {
-      "caller": "firmware/src/core/power.c:367:power_poll",
-      "callee": "firmware/src/core/power.c:103:power_fail",
+      "caller": "firmware/src/core/power.c:359:regulate",
+      "callee": "firmware/src/core/power.c:119:power_fail",
+      "line": 380
+    },
+    {
+      "caller": "firmware/src/core/power.c:359:regulate",
+      "callee": "firmware/src/core/power.c:17:minimum",
       "line": 388
     },
     {
-      "caller": "firmware/src/core/power.c:367:power_poll",
-      "callee": "firmware/src/core/power.c:103:power_fail",
-      "line": 393
+      "caller": "firmware/src/core/power.c:359:regulate",
+      "callee": "firmware/src/core/power.c:61:starting_code",
+      "line": 388
     },
     {
-      "caller": "firmware/src/core/power.c:367:power_poll",
-      "callee": "firmware/src/core/power.c:232:probe",
+      "caller": "firmware/src/core/power.c:359:regulate",
+      "callee": "firmware/src/core/power.c:20:root",
+      "line": 392
+    },
+    {
+      "caller": "firmware/src/core/power.c:359:regulate",
+      "callee": "firmware/src/core/power.c:16:maximum",
+      "line": 397
+    },
+    {
+      "caller": "firmware/src/core/power.c:359:regulate",
+      "callee": "firmware/src/core/power.c:18:tolerance",
+      "line": 397
+    },
+    {
+      "caller": "firmware/src/core/power.c:359:regulate",
+      "callee": "firmware/src/core/power.c:16:maximum",
       "line": 408
     },
     {
-      "caller": "firmware/src/core/power.c:367:power_poll",
-      "callee": "firmware/src/core/power.c:211:measure_load",
-      "line": 411
+      "caller": "firmware/src/core/power.c:359:regulate",
+      "callee": "firmware/src/core/power.c:17:minimum",
+      "line": 408
     },
     {
-      "caller": "firmware/src/core/power.c:367:power_poll",
-      "callee": "firmware/src/core/power.c:40:requested_power",
-      "line": 414
+      "caller": "firmware/src/core/power.c:359:regulate",
+      "callee": "firmware/src/core/power.c:20:root",
+      "line": 410
     },
     {
-      "caller": "firmware/src/core/power.c:367:power_poll",
-      "callee": "firmware/src/core/power.c:64:attainable",
-      "line": 414
+      "caller": "firmware/src/core/power.c:359:regulate",
+      "callee": "firmware/src/core/power.c:119:power_fail",
+      "line": 421
     },
     {
-      "caller": "firmware/src/core/power.c:367:power_poll",
-      "callee": "firmware/src/core/power.c:40:requested_power",
-      "line": 415
+      "caller": "firmware/src/core/power.c:359:regulate",
+      "callee": "firmware/src/core/power.c:134:cancel",
+      "line": 424
     },
     {
-      "caller": "firmware/src/core/power.c:367:power_poll",
-      "callee": "firmware/src/core/power.c:85:choose_range",
-      "line": 415
+      "caller": "firmware/src/core/power.c:41:requested_power",
+      "callee": "firmware/src/core/power.c:16:maximum",
+      "line": 45
     },
     {
-      "caller": "firmware/src/core/power.c:367:power_poll",
-      "callee": "firmware/src/core/power.c:204:consistent",
-      "line": 416
-    },
-    {
-      "caller": "firmware/src/core/power.c:367:power_poll",
-      "callee": "firmware/src/core/power.c:103:power_fail",
-      "line": 417
-    },
-    {
-      "caller": "firmware/src/core/power.c:367:power_poll",
-      "callee": "firmware/src/core/power.c:190:switch_range",
-      "line": 420
-    },
-    {
-      "caller": "firmware/src/core/power.c:367:power_poll",
-      "callee": "firmware/src/core/power.c:307:regulate",
-      "line": 426
-    },
-    {
-      "caller": "firmware/src/core/power.c:367:power_poll",
-      "callee": "firmware/src/core/power.c:126:select_output",
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:134:cancel",
       "line": 432
     },
     {
-      "caller": "firmware/src/core/power.c:367:power_poll",
-      "callee": "firmware/src/core/power.c:126:select_output",
-      "line": 435
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:119:power_fail",
+      "line": 434
     },
     {
-      "caller": "firmware/src/core/power.c:367:power_poll",
-      "callee": "firmware/src/core/power.c:126:select_output",
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:119:power_fail",
       "line": 438
     },
     {
-      "caller": "firmware/src/core/power.c:367:power_poll",
-      "callee": "firmware/src/core/power.c:103:power_fail",
-      "line": 442
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:119:power_fail",
+      "line": 444
     },
     {
-      "caller": "firmware/src/core/power.c:367:power_poll",
-      "callee": "firmware/src/core/power.c:118:cancel",
-      "line": 447
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:119:power_fail",
+      "line": 449
     },
     {
-      "caller": "firmware/src/core/power.c:367:power_poll",
-      "callee": "firmware/src/core/power.c:126:select_output",
-      "line": 451
-    },
-    {
-      "caller": "firmware/src/core/power.c:367:power_poll",
-      "callee": "firmware/src/core/power.c:126:select_output",
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:119:power_fail",
       "line": 454
     },
     {
-      "caller": "firmware/src/core/power.c:40:requested_power",
-      "callee": "firmware/src/core/power.c:16:maximum",
-      "line": 44
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:236:current_floor",
+      "line": 463
     },
     {
-      "caller": "firmware/src/core/power.c:47:power_feedforward",
-      "callee": "firmware/src/core/power.c:19:root",
-      "line": 50
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:119:power_fail",
+      "line": 464
     },
     {
-      "caller": "firmware/src/core/power.c:47:power_feedforward",
-      "callee": "firmware/src/core/power.c:31:primary_amplitude",
-      "line": 53
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:275:probe",
+      "line": 476
     },
     {
-      "caller": "firmware/src/core/power.c:64:attainable",
-      "callee": "firmware/src/core/power.c:56:capacity",
-      "line": 66
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:255:measure_load",
+      "line": 479
     },
     {
-      "caller": "firmware/src/core/power.c:64:attainable",
-      "callee": "firmware/src/core/power.c:17:tolerance",
-      "line": 68
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:41:requested_power",
+      "line": 482
     },
     {
-      "caller": "firmware/src/core/power.c:78:stable_range",
-      "callee": "firmware/src/core/power.c:71:closest",
-      "line": 81
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:80:attainable",
+      "line": 482
     },
     {
-      "caller": "firmware/src/core/power.c:85:choose_range",
-      "callee": "firmware/src/core/power.c:64:attainable",
-      "line": 87
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:101:choose_range",
+      "line": 483
     },
     {
-      "caller": "firmware/src/core/power.c:85:choose_range",
-      "callee": "firmware/src/core/power.c:71:closest",
-      "line": 88
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:41:requested_power",
+      "line": 483
     },
     {
-      "caller": "firmware/src/core/power.c:85:choose_range",
-      "callee": "firmware/src/core/power.c:78:stable_range",
-      "line": 88
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:222:consistent",
+      "line": 484
     },
     {
-      "caller": "firmware/src/core/power.c:85:choose_range",
-      "callee": "firmware/src/core/power.c:64:attainable",
-      "line": 89
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:119:power_fail",
+      "line": 485
     },
     {
-      "caller": "firmware/src/core/power.c:85:choose_range",
-      "callee": "firmware/src/core/power.c:56:capacity",
-      "line": 91
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:207:switch_range",
+      "line": 488
     },
     {
-      "caller": "firmware/src/core/power.c:85:choose_range",
-      "callee": "firmware/src/core/power.c:56:capacity",
-      "line": 91
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:359:regulate",
+      "line": 494
+    },
+    {
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:142:select_output",
+      "line": 500
+    },
+    {
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:142:select_output",
+      "line": 503
+    },
+    {
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:142:select_output",
+      "line": 506
+    },
+    {
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:119:power_fail",
+      "line": 510
+    },
+    {
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:134:cancel",
+      "line": 515
+    },
+    {
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:142:select_output",
+      "line": 519
+    },
+    {
+      "caller": "firmware/src/core/power.c:428:power_poll",
+      "callee": "firmware/src/core/power.c:142:select_output",
+      "line": 522
+    },
+    {
+      "caller": "firmware/src/core/power.c:48:voltage_code",
+      "callee": "firmware/src/core/power.c:32:primary_amplitude",
+      "line": 52
+    },
+    {
+      "caller": "firmware/src/core/power.c:55:power_feedforward",
+      "callee": "firmware/src/core/power.c:20:root",
+      "line": 58
+    },
+    {
+      "caller": "firmware/src/core/power.c:55:power_feedforward",
+      "callee": "firmware/src/core/power.c:48:voltage_code",
+      "line": 58
+    },
+    {
+      "caller": "firmware/src/core/power.c:61:starting_code",
+      "callee": "firmware/src/core/power.c:20:root",
+      "line": 63
+    },
+    {
+      "caller": "firmware/src/core/power.c:61:starting_code",
+      "callee": "firmware/src/core/power.c:48:voltage_code",
+      "line": 69
+    },
+    {
+      "caller": "firmware/src/core/power.c:80:attainable",
+      "callee": "firmware/src/core/power.c:72:capacity",
+      "line": 82
+    },
+    {
+      "caller": "firmware/src/core/power.c:80:attainable",
+      "callee": "firmware/src/core/power.c:18:tolerance",
+      "line": 84
+    },
+    {
+      "caller": "firmware/src/core/power.c:94:stable_range",
+      "callee": "firmware/src/core/power.c:87:closest",
+      "line": 97
     },
     {
       "caller": "firmware/src/drivers/tca9539_safe.c:104:tca9539_read_panel",
@@ -5193,7 +5478,7 @@
     },
     {
       "caller": "firmware/src/main.c:16:main",
-      "callee": "firmware/src/app/screen_panel.c:828:screen_panel_run",
+      "callee": "firmware/src/app/screen_panel.c:867:screen_panel_run",
       "line": 30
     },
     {
@@ -6314,57 +6599,57 @@
     {
       "caller": "firmware/src/ui/view.c:235:send_debug",
       "callee": "firmware/src/ui/view.c:16:format_number",
-      "line": 246
+      "line": 249
     },
     {
       "caller": "firmware/src/ui/view.c:235:send_debug",
       "callee": "firmware/src/ui/view.c:16:format_number",
-      "line": 247
+      "line": 250
     },
     {
       "caller": "firmware/src/ui/view.c:235:send_debug",
       "callee": "firmware/src/ui/view.c:16:format_number",
-      "line": 252
-    },
-    {
-      "caller": "firmware/src/ui/view.c:235:send_debug",
-      "callee": "firmware/src/ui/view.c:74:format_value",
       "line": 255
     },
     {
       "caller": "firmware/src/ui/view.c:235:send_debug",
+      "callee": "firmware/src/ui/view.c:74:format_value",
+      "line": 258
+    },
+    {
+      "caller": "firmware/src/ui/view.c:235:send_debug",
       "callee": "firmware/src/ui/view.c:107:send_text",
-      "line": 260
+      "line": 263
     },
     {
-      "caller": "firmware/src/ui/view.c:272:view_refresh",
+      "caller": "firmware/src/ui/view.c:275:view_refresh",
       "callee": "firmware/src/ui/view.c:5:send_words",
-      "line": 309
+      "line": 312
     },
     {
-      "caller": "firmware/src/ui/view.c:272:view_refresh",
+      "caller": "firmware/src/ui/view.c:275:view_refresh",
       "callee": "firmware/src/ui/view.c:118:send_values",
-      "line": 311
-    },
-    {
-      "caller": "firmware/src/ui/view.c:272:view_refresh",
-      "callee": "firmware/src/ui/view.c:197:send_logs",
       "line": 314
     },
     {
-      "caller": "firmware/src/ui/view.c:272:view_refresh",
-      "callee": "firmware/src/ui/view.c:235:send_debug",
+      "caller": "firmware/src/ui/view.c:275:view_refresh",
+      "callee": "firmware/src/ui/view.c:197:send_logs",
       "line": 317
     },
     {
-      "caller": "firmware/src/ui/view.c:272:view_refresh",
-      "callee": "firmware/src/ui/view.c:5:send_words",
-      "line": 322
+      "caller": "firmware/src/ui/view.c:275:view_refresh",
+      "callee": "firmware/src/ui/view.c:235:send_debug",
+      "line": 320
     },
     {
-      "caller": "firmware/src/ui/view.c:272:view_refresh",
-      "callee": "firmware/src/ui/view.c:265:view_reset",
+      "caller": "firmware/src/ui/view.c:275:view_refresh",
+      "callee": "firmware/src/ui/view.c:5:send_words",
       "line": 325
+    },
+    {
+      "caller": "firmware/src/ui/view.c:275:view_refresh",
+      "callee": "firmware/src/ui/view.c:268:view_reset",
+      "line": 328
     },
     {
       "caller": "firmware/src/ui/view.c:5:send_words",
@@ -6644,723 +6929,717 @@
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:107:output_init",
-      "name": "DT_NODE_HAS_PROP",
-      "line": 113,
+      "caller": "firmware/src/app/output.c:118:select_range",
+      "name": "ARG_UNUSED",
+      "line": 120,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:107:output_init",
-      "name": "BIT",
-      "line": 127,
+      "caller": "firmware/src/app/output.c:124:select_debug",
+      "name": "ARG_UNUSED",
+      "line": 126,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:107:output_init",
-      "name": "gpio_init_callback",
-      "line": 127,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:107:output_init",
-      "name": "BIT",
-      "line": 128,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:107:output_init",
-      "name": "gpio_init_callback",
-      "line": 128,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:107:output_init",
-      "name": "gpio_add_callback",
-      "line": 129,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:107:output_init",
-      "name": "gpio_add_callback",
+      "caller": "firmware/src/app/output.c:130:start_signal",
+      "name": "ARG_UNUSED",
       "line": 130,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:107:output_init",
-      "name": "gpio_pin_interrupt_configure_dt",
+      "caller": "firmware/src/app/output.c:131:level",
+      "name": "ARG_UNUSED",
       "line": 131,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:107:output_init",
-      "name": "gpio_pin_interrupt_configure_dt",
+      "caller": "firmware/src/app/output.c:132:now_ms",
+      "name": "ARG_UNUSED",
       "line": 132,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:107:output_init",
-      "name": "gpio_pin_configure_dt",
-      "line": 134,
+      "caller": "firmware/src/app/output.c:132:now_ms",
+      "name": "k_uptime_get",
+      "line": 132,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:107:output_init",
-      "name": "device_is_ready",
+      "caller": "firmware/src/app/output.c:133:cancelled",
+      "name": "ARG_UNUSED",
       "line": 135,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:107:output_init",
-      "name": "wdt_install_timeout",
+      "caller": "firmware/src/app/output.c:133:cancelled",
+      "name": "k_spin_lock",
+      "line": 136,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:133:cancelled",
+      "name": "k_spin_unlock",
       "line": 138,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:107:output_init",
-      "name": "wdt_setup",
-      "line": 139,
+      "caller": "firmware/src/app/output.c:142:protection",
+      "name": "ARG_UNUSED",
+      "line": 144,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:107:output_init",
+      "caller": "firmware/src/app/output.c:142:protection",
+      "name": "ARG_UNUSED",
+      "line": 144,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:142:protection",
+      "name": "ARG_UNUSED",
+      "line": 144,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:142:protection",
       "name": "OUTPUT_REASON_BIT",
       "line": 146,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:107:output_init",
-      "name": "k_sem_give",
-      "line": 150,
+      "caller": "firmware/src/app/output.c:142:protection",
+      "name": "OUTPUT_REASON_BIT",
+      "line": 147,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:154:output_inputs",
-      "name": "k_spin_lock",
-      "line": 156,
+      "caller": "firmware/src/app/output.c:152:output_init",
+      "name": "DT_NODE_HAS_PROP",
+      "line": 158,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:154:output_inputs",
-      "name": "k_uptime_get",
-      "line": 160,
+      "caller": "firmware/src/app/output.c:152:output_init",
+      "name": "BIT",
+      "line": 172,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:154:output_inputs",
-      "name": "k_spin_unlock",
-      "line": 171,
+      "caller": "firmware/src/app/output.c:152:output_init",
+      "name": "gpio_init_callback",
+      "line": 172,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:174:queue_start",
-      "name": "k_spin_lock",
-      "line": 178,
+      "caller": "firmware/src/app/output.c:152:output_init",
+      "name": "BIT",
+      "line": 173,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:174:queue_start",
-      "name": "k_spin_unlock",
+      "caller": "firmware/src/app/output.c:152:output_init",
+      "name": "gpio_init_callback",
+      "line": 173,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:152:output_init",
+      "name": "gpio_add_callback",
+      "line": 174,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:152:output_init",
+      "name": "gpio_add_callback",
+      "line": 175,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:152:output_init",
+      "name": "gpio_pin_interrupt_configure_dt",
+      "line": 176,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:152:output_init",
+      "name": "gpio_pin_interrupt_configure_dt",
+      "line": 177,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:152:output_init",
+      "name": "gpio_pin_configure_dt",
+      "line": 179,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:152:output_init",
+      "name": "device_is_ready",
+      "line": 180,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:152:output_init",
+      "name": "wdt_install_timeout",
+      "line": 183,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:152:output_init",
+      "name": "wdt_setup",
       "line": 184,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:174:queue_start",
-      "name": "k_spin_unlock",
-      "line": 190,
+      "caller": "firmware/src/app/output.c:152:output_init",
+      "name": "OUTPUT_REASON_BIT",
+      "line": 191,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:205:output_debug",
+      "caller": "firmware/src/app/output.c:152:output_init",
+      "name": "k_sem_give",
+      "line": 195,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:199:output_inputs",
       "name": "k_spin_lock",
-      "line": 209,
+      "line": 201,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:205:output_debug",
-      "name": "k_spin_unlock",
-      "line": 219,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:224:output_clear",
-      "name": "k_spin_lock",
-      "line": 226,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:224:output_clear",
-      "name": "k_spin_unlock",
-      "line": 240,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:244:output_stop",
-      "name": "k_spin_lock",
-      "line": 246,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:244:output_stop",
-      "name": "k_spin_unlock",
-      "line": 250,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:253:output_snapshot",
-      "name": "k_spin_lock",
-      "line": 255,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:253:output_snapshot",
-      "name": "k_spin_unlock",
-      "line": 257,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:260:output_shutdown",
-      "name": "k_spin_lock",
-      "line": 262,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:260:output_shutdown",
-      "name": "k_spin_unlock",
-      "line": 267,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "name": "BIT",
-      "line": 324,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "name": "BIT",
-      "line": 324,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "name": "k_spin_lock",
-      "line": 328,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "name": "k_spin_unlock",
-      "line": 331,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
+      "caller": "firmware/src/app/output.c:199:output_inputs",
       "name": "k_uptime_get",
-      "line": 334,
+      "line": 205,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "name": "OUTPUT_REASON_BIT",
-      "line": 340,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "name": "OUTPUT_REASON_BIT",
-      "line": 342,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "name": "OUTPUT_REASON_BIT",
-      "line": 343,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "name": "OUTPUT_REASON_BIT",
-      "line": 343,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
-      "name": "k_spin_lock",
-      "line": 351,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:290:clear_poll",
+      "caller": "firmware/src/app/output.c:199:output_inputs",
       "name": "k_spin_unlock",
-      "line": 362,
+      "line": 222,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "ARG_UNUSED",
-      "line": 369,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "ARG_UNUSED",
-      "line": 369,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "ARG_UNUSED",
-      "line": 369,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "k_sem_take",
-      "line": 370,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "k_uptime_get",
-      "line": 379,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
+      "caller": "firmware/src/app/output.c:225:queue_start",
       "name": "k_spin_lock",
-      "line": 380,
+      "line": 229,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BLOCK_IF",
-      "line": 384,
-      "kind": "macro"
+      "caller": "firmware/src/app/output.c:225:queue_start",
+      "name": "k_uptime_get",
+      "line": 231,
+      "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BLOCK_IF",
-      "line": 385,
-      "kind": "macro"
+      "caller": "firmware/src/app/output.c:225:queue_start",
+      "name": "k_spin_unlock",
+      "line": 235,
+      "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BLOCK_IF",
-      "line": 386,
-      "kind": "macro"
+      "caller": "firmware/src/app/output.c:225:queue_start",
+      "name": "k_spin_unlock",
+      "line": 241,
+      "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BLOCK_IF",
+      "caller": "firmware/src/app/output.c:256:output_debug",
+      "name": "k_spin_lock",
+      "line": 260,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:256:output_debug",
+      "name": "k_uptime_get",
+      "line": 263,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:256:output_debug",
+      "name": "k_spin_unlock",
+      "line": 270,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:275:output_clear",
+      "name": "k_spin_lock",
+      "line": 277,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:275:output_clear",
+      "name": "k_spin_unlock",
+      "line": 291,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:295:output_stop",
+      "name": "k_spin_lock",
+      "line": 297,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:295:output_stop",
+      "name": "k_spin_unlock",
+      "line": 301,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:304:output_snapshot",
+      "name": "k_spin_lock",
+      "line": 306,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:304:output_snapshot",
+      "name": "k_spin_unlock",
+      "line": 308,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:311:output_shutdown",
+      "name": "k_spin_lock",
+      "line": 313,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:311:output_shutdown",
+      "name": "k_spin_unlock",
+      "line": 318,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "name": "BIT",
+      "line": 375,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "name": "BIT",
+      "line": 375,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "name": "k_uptime_get",
+      "line": 381,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "name": "OUTPUT_REASON_BIT",
       "line": 387,
-      "kind": "macro"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BIT",
-      "line": 388,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BLOCK_IF",
-      "line": 388,
-      "kind": "macro"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BIT",
-      "line": 390,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BLOCK_IF",
-      "line": 390,
-      "kind": "macro"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "k_spin_unlock",
-      "line": 409,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BIT",
-      "line": 411,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BLOCK_IF",
-      "line": 411,
-      "kind": "macro"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BIT",
-      "line": 413,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BLOCK_IF",
-      "line": 413,
-      "kind": "macro"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BIT",
-      "line": 414,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BIT",
-      "line": 414,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BLOCK_IF",
-      "line": 414,
-      "kind": "macro"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BIT",
-      "line": 417,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BLOCK_IF",
-      "line": 417,
-      "kind": "macro"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BIT",
-      "line": 419,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BLOCK_IF",
-      "line": 419,
-      "kind": "macro"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BIT",
-      "line": 420,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BLOCK_IF",
-      "line": 420,
-      "kind": "macro"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BLOCK_IF",
-      "line": 423,
-      "kind": "macro"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BLOCK_IF",
-      "line": 424,
-      "kind": "macro"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BLOCK_IF",
-      "line": 428,
-      "kind": "macro"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BLOCK_IF",
-      "line": 429,
-      "kind": "macro"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BLOCK_IF",
-      "line": 430,
-      "kind": "macro"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
+      "caller": "firmware/src/app/output.c:341:clear_poll",
       "name": "OUTPUT_REASON_BIT",
+      "line": 389,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "name": "OUTPUT_REASON_BIT",
+      "line": 390,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "name": "OUTPUT_REASON_BIT",
+      "line": 390,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "name": "k_spin_lock",
+      "line": 398,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:341:clear_poll",
+      "name": "k_spin_unlock",
+      "line": 411,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "ARG_UNUSED",
+      "line": 425,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "ARG_UNUSED",
+      "line": 425,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "ARG_UNUSED",
+      "line": 425,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "k_sem_take",
+      "line": 426,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "k_uptime_get",
+      "line": 435,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "k_spin_lock",
       "line": 436,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
+      "caller": "firmware/src/app/output.c:423:run",
       "name": "OUTPUT_REASON_BIT",
-      "line": 437,
+      "line": 439,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "OUTPUT_REASON_BIT",
-      "line": 437,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "OUTPUT_REASON_BIT",
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "BLOCK_IF",
       "line": 444,
+      "kind": "macro"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "k_spin_unlock",
+      "line": 463,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "OUTPUT_REASON_BIT",
-      "line": 445,
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "BIT",
+      "line": 465,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "OUTPUT_REASON_BIT",
-      "line": 445,
-      "kind": "external_or_unknown"
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "BLOCK_IF",
+      "line": 465,
+      "kind": "macro"
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "OUTPUT_REASON_BIT",
-      "line": 446,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "OUTPUT_REASON_BIT",
-      "line": 446,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "k_uptime_get",
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "BIT",
       "line": 467,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "k_uptime_get",
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "BLOCK_IF",
+      "line": 467,
+      "kind": "macro"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "BIT",
+      "line": 468,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "BIT",
+      "line": 468,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "BLOCK_IF",
+      "line": 468,
+      "kind": "macro"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "BIT",
+      "line": 471,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "BLOCK_IF",
+      "line": 471,
+      "kind": "macro"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "BIT",
+      "line": 473,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "BLOCK_IF",
+      "line": 473,
+      "kind": "macro"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "BIT",
       "line": 474,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "BIT",
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "BLOCK_IF",
+      "line": 474,
+      "kind": "macro"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "BLOCK_IF",
       "line": 477,
-      "kind": "external_or_unknown"
+      "kind": "macro"
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "BLOCK_IF",
+      "line": 478,
+      "kind": "macro"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "BLOCK_IF",
+      "line": 482,
+      "kind": "macro"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "BLOCK_IF",
+      "line": 483,
+      "kind": "macro"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "BLOCK_IF",
+      "line": 484,
+      "kind": "macro"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
       "name": "OUTPUT_REASON_BIT",
-      "line": 494,
+      "line": 490,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
+      "caller": "firmware/src/app/output.c:423:run",
       "name": "OUTPUT_REASON_BIT",
-      "line": 495,
+      "line": 491,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
+      "caller": "firmware/src/app/output.c:423:run",
       "name": "OUTPUT_REASON_BIT",
-      "line": 505,
+      "line": 491,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "OUTPUT_REASON_BIT",
-      "line": 506,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "OUTPUT_REASON_BIT",
-      "line": 507,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "OUTPUT_REASON_BIT",
-      "line": 508,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "OUTPUT_REASON_BIT",
-      "line": 514,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "OUTPUT_REASON_BIT",
-      "line": 520,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "OUTPUT_REASON_BIT",
-      "line": 521,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "k_spin_lock",
-      "line": 522,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "k_spin_unlock",
-      "line": 525,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "wdt_feed",
-      "line": 527,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "gpio_pin_set_dt",
-      "line": 529,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:367:run",
-      "name": "k_msleep",
-      "line": 532,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:42:panel_allows_output",
-      "name": "BIT",
-      "line": 44,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:42:panel_allows_output",
-      "name": "BIT",
-      "line": 46,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:42:panel_allows_output",
+      "caller": "firmware/src/app/output.c:423:run",
       "name": "k_uptime_get",
+      "line": 518,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "k_uptime_get",
+      "line": 533,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "BIT",
+      "line": 543,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "OUTPUT_REASON_BIT",
+      "line": 560,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "OUTPUT_REASON_BIT",
+      "line": 561,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "OUTPUT_REASON_BIT",
+      "line": 571,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "OUTPUT_REASON_BIT",
+      "line": 572,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "OUTPUT_REASON_BIT",
+      "line": 573,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "OUTPUT_REASON_BIT",
+      "line": 574,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "OUTPUT_REASON_BIT",
+      "line": 580,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "OUTPUT_REASON_BIT",
+      "line": 586,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "OUTPUT_REASON_BIT",
+      "line": 587,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "k_spin_lock",
+      "line": 588,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "OUTPUT_REASON_BIT",
+      "line": 596,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "OUTPUT_REASON_BIT",
+      "line": 597,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "OUTPUT_REASON_BIT",
+      "line": 597,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "k_spin_unlock",
+      "line": 607,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "wdt_feed",
+      "line": 609,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "gpio_pin_set_dt",
+      "line": 611,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:423:run",
+      "name": "k_msleep",
+      "line": 614,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:44:panel_blocked",
+      "name": "OUTPUT_REASON_BIT",
+      "line": 47,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:44:panel_blocked",
+      "name": "OUTPUT_REASON_BIT",
       "line": 48,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:59:mute",
-      "name": "ARG_UNUSED",
-      "line": 61,
+      "caller": "firmware/src/app/output.c:44:panel_blocked",
+      "name": "OUTPUT_REASON_BIT",
+      "line": 49,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:66:select_path",
-      "name": "k_spin_lock",
-      "line": 73,
+      "caller": "firmware/src/app/output.c:44:panel_blocked",
+      "name": "BIT",
+      "line": 50,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:66:select_path",
-      "name": "k_spin_unlock",
-      "line": 77,
+      "caller": "firmware/src/app/output.c:44:panel_blocked",
+      "name": "OUTPUT_REASON_BIT",
+      "line": 50,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:81:select_range",
-      "name": "ARG_UNUSED",
-      "line": 81,
+      "caller": "firmware/src/app/output.c:44:panel_blocked",
+      "name": "BIT",
+      "line": 52,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:83:select_debug",
-      "name": "ARG_UNUSED",
-      "line": 83,
+      "caller": "firmware/src/app/output.c:44:panel_blocked",
+      "name": "OUTPUT_REASON_BIT",
+      "line": 52,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:85:start_signal",
-      "name": "ARG_UNUSED",
-      "line": 85,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:86:level",
-      "name": "ARG_UNUSED",
-      "line": 86,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:87:now_ms",
+      "caller": "firmware/src/app/output.c:85:mute",
       "name": "ARG_UNUSED",
       "line": 87,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:87:now_ms",
+      "caller": "firmware/src/app/output.c:85:mute",
       "name": "k_uptime_get",
-      "line": 87,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:88:cancelled",
-      "name": "ARG_UNUSED",
       "line": 90,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:88:cancelled",
-      "name": "k_spin_lock",
-      "line": 91,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:88:cancelled",
-      "name": "k_spin_unlock",
-      "line": 93,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:97:protection",
-      "name": "ARG_UNUSED",
-      "line": 99,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:97:protection",
-      "name": "ARG_UNUSED",
-      "line": 99,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:97:protection",
-      "name": "ARG_UNUSED",
-      "line": 99,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/output.c:97:protection",
-      "name": "OUTPUT_REASON_BIT",
+      "caller": "firmware/src/app/output.c:94:select_path",
+      "name": "k_uptime_get",
       "line": 101,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/output.c:97:protection",
-      "name": "OUTPUT_REASON_BIT",
-      "line": 102,
+      "caller": "firmware/src/app/output.c:94:select_path",
+      "name": "k_spin_lock",
+      "line": 107,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:94:select_path",
+      "name": "k_uptime_get",
+      "line": 108,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/output.c:94:select_path",
+      "name": "k_spin_unlock",
+      "line": 114,
       "kind": "external_or_unknown"
     },
     {
@@ -7388,519 +7667,555 @@
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:133:request_start",
+      "caller": "firmware/src/app/screen_panel.c:136:request_start",
       "name": "ARG_UNUSED",
-      "line": 143,
+      "line": 146,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:149:update_output",
+      "caller": "firmware/src/app/screen_panel.c:152:update_output",
       "name": "k_uptime_get",
-      "line": 152,
+      "line": 155,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:196:update_dds",
+      "caller": "firmware/src/app/screen_panel.c:207:update_dds",
       "name": "k_uptime_get",
-      "line": 198,
+      "line": 209,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:196:update_dds",
+      "caller": "firmware/src/app/screen_panel.c:207:update_dds",
       "name": "BIT",
-      "line": 200,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:196:update_dds",
-      "name": "BIT",
-      "line": 200,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:196:update_dds",
-      "name": "LOG_ERR",
       "line": 211,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:232:scroll_log",
+      "caller": "firmware/src/app/screen_panel.c:207:update_dds",
+      "name": "BIT",
+      "line": 211,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:207:update_dds",
+      "name": "LOG_ERR",
+      "line": 222,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:243:scroll_log",
       "name": "CLAMP",
-      "line": 238,
+      "line": 249,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:241:record_event",
+      "caller": "firmware/src/app/screen_panel.c:252:record_event",
       "name": "k_uptime_get",
-      "line": 243,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:248:update_digital",
-      "name": "ARRAY_SIZE",
       "line": 254,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:248:update_digital",
-      "name": "BIT",
-      "line": 256,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:248:update_digital",
-      "name": "BIT",
-      "line": 258,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:267:update_temperature",
+      "caller": "firmware/src/app/screen_panel.c:260:read_battery",
       "name": "k_uptime_get",
-      "line": 269,
+      "line": 264,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:267:update_temperature",
+      "caller": "firmware/src/app/screen_panel.c:268:update_digital",
+      "name": "ARRAY_SIZE",
+      "line": 274,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:268:update_digital",
+      "name": "BIT",
+      "line": 276,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:268:update_digital",
+      "name": "BIT",
+      "line": 278,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:295:update_temperature",
+      "name": "k_uptime_get",
+      "line": 297,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:295:update_temperature",
       "name": "LOG_WRN",
-      "line": 282,
+      "line": 310,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:298:read_encoder",
+      "caller": "firmware/src/app/screen_panel.c:326:read_encoder",
       "name": "gpio_port_get_raw",
-      "line": 301,
+      "line": 329,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:298:read_encoder",
+      "caller": "firmware/src/app/screen_panel.c:326:read_encoder",
       "name": "BIT",
-      "line": 304,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:298:read_encoder",
-      "name": "BIT",
-      "line": 305,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:310:encoder_edge",
-      "name": "ARG_UNUSED",
-      "line": 317,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:310:encoder_edge",
-      "name": "ARG_UNUSED",
-      "line": 318,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:310:encoder_edge",
-      "name": "ARG_UNUSED",
-      "line": 319,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:310:encoder_edge",
-      "name": "atomic_get",
-      "line": 320,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:310:encoder_edge",
-      "name": "atomic_get",
-      "line": 320,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:310:encoder_edge",
-      "name": "atomic_cas",
-      "line": 328,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:310:encoder_edge",
-      "name": "atomic_get",
       "line": 332,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:310:encoder_edge",
-      "name": "atomic_cas",
-      "line": 335,
+      "caller": "firmware/src/app/screen_panel.c:326:read_encoder",
+      "name": "BIT",
+      "line": 333,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:310:encoder_edge",
-      "name": "atomic_add",
-      "line": 338,
+      "caller": "firmware/src/app/screen_panel.c:338:encoder_edge",
+      "name": "ARG_UNUSED",
+      "line": 345,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:342:stop_encoder",
-      "name": "atomic_clear",
+      "caller": "firmware/src/app/screen_panel.c:338:encoder_edge",
+      "name": "ARG_UNUSED",
+      "line": 346,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:338:encoder_edge",
+      "name": "ARG_UNUSED",
       "line": 347,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:342:stop_encoder",
-      "name": "gpio_pin_interrupt_configure_dt",
-      "line": 349,
+      "caller": "firmware/src/app/screen_panel.c:338:encoder_edge",
+      "name": "atomic_get",
+      "line": 348,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:342:stop_encoder",
-      "name": "gpio_pin_interrupt_configure_dt",
-      "line": 350,
+      "caller": "firmware/src/app/screen_panel.c:338:encoder_edge",
+      "name": "atomic_get",
+      "line": 348,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:342:stop_encoder",
-      "name": "gpio_remove_callback",
-      "line": 354,
+      "caller": "firmware/src/app/screen_panel.c:338:encoder_edge",
+      "name": "atomic_cas",
+      "line": 356,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:363:start_encoder",
-      "name": "gpio_is_ready_dt",
-      "line": 369,
+      "caller": "firmware/src/app/screen_panel.c:338:encoder_edge",
+      "name": "atomic_get",
+      "line": 360,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:363:start_encoder",
-      "name": "gpio_is_ready_dt",
-      "line": 369,
+      "caller": "firmware/src/app/screen_panel.c:338:encoder_edge",
+      "name": "atomic_cas",
+      "line": 363,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:363:start_encoder",
+      "caller": "firmware/src/app/screen_panel.c:338:encoder_edge",
+      "name": "atomic_add",
+      "line": 366,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:370:stop_encoder",
       "name": "atomic_clear",
-      "line": 372,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:363:start_encoder",
-      "name": "atomic_clear",
-      "line": 373,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:363:start_encoder",
-      "name": "atomic_clear",
-      "line": 374,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:363:start_encoder",
-      "name": "gpio_pin_configure_dt",
       "line": 375,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:363:start_encoder",
-      "name": "gpio_pin_configure_dt",
+      "caller": "firmware/src/app/screen_panel.c:370:stop_encoder",
+      "name": "gpio_pin_interrupt_configure_dt",
       "line": 377,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:363:start_encoder",
-      "name": "BIT",
-      "line": 382,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:363:start_encoder",
-      "name": "BIT",
-      "line": 382,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:363:start_encoder",
-      "name": "gpio_init_callback",
-      "line": 382,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:363:start_encoder",
-      "name": "gpio_add_callback",
-      "line": 383,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:363:start_encoder",
+      "caller": "firmware/src/app/screen_panel.c:370:stop_encoder",
       "name": "gpio_pin_interrupt_configure_dt",
-      "line": 388,
+      "line": 378,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:363:start_encoder",
-      "name": "gpio_pin_interrupt_configure_dt",
-      "line": 390,
+      "caller": "firmware/src/app/screen_panel.c:370:stop_encoder",
+      "name": "gpio_remove_callback",
+      "line": 382,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:363:start_encoder",
-      "name": "irq_lock",
-      "line": 395,
+      "caller": "firmware/src/app/screen_panel.c:391:start_encoder",
+      "name": "gpio_is_ready_dt",
+      "line": 397,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:363:start_encoder",
-      "name": "atomic_set",
+      "caller": "firmware/src/app/screen_panel.c:391:start_encoder",
+      "name": "gpio_is_ready_dt",
+      "line": 397,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:391:start_encoder",
+      "name": "atomic_clear",
+      "line": 400,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:391:start_encoder",
+      "name": "atomic_clear",
+      "line": 401,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:391:start_encoder",
+      "name": "atomic_clear",
       "line": 402,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:363:start_encoder",
-      "name": "irq_unlock",
-      "line": 404,
+      "caller": "firmware/src/app/screen_panel.c:391:start_encoder",
+      "name": "gpio_pin_configure_dt",
+      "line": 403,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:408:update_keys",
+      "caller": "firmware/src/app/screen_panel.c:391:start_encoder",
+      "name": "gpio_pin_configure_dt",
+      "line": 405,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:391:start_encoder",
       "name": "BIT",
+      "line": 410,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:391:start_encoder",
+      "name": "BIT",
+      "line": 410,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:391:start_encoder",
+      "name": "gpio_init_callback",
+      "line": 410,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:391:start_encoder",
+      "name": "gpio_add_callback",
+      "line": 411,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:391:start_encoder",
+      "name": "gpio_pin_interrupt_configure_dt",
+      "line": 416,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:391:start_encoder",
+      "name": "gpio_pin_interrupt_configure_dt",
+      "line": 418,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:391:start_encoder",
+      "name": "irq_lock",
       "line": 423,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:408:update_keys",
-      "name": "BIT",
-      "line": 442,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:408:update_keys",
-      "name": "BIT",
-      "line": 445,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:408:update_keys",
-      "name": "BIT",
-      "line": 448,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:408:update_keys",
-      "name": "LOG_WRN",
-      "line": 477,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:408:update_keys",
-      "name": "LOG_INF",
-      "line": 484,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:408:update_keys",
-      "name": "LOG_WRN",
-      "line": 494,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:505:update_inputs",
-      "name": "k_uptime_get",
-      "line": 507,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:505:update_inputs",
-      "name": "atomic_get",
-      "line": 510,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:505:update_inputs",
-      "name": "BIT",
-      "line": 534,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:505:update_inputs",
-      "name": "BIT",
-      "line": 539,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:505:update_inputs",
-      "name": "BIT",
-      "line": 540,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:505:update_inputs",
-      "name": "BIT",
-      "line": 540,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:505:update_inputs",
-      "name": "k_uptime_get",
-      "line": 541,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:505:update_inputs",
+      "caller": "firmware/src/app/screen_panel.c:391:start_encoder",
       "name": "atomic_set",
-      "line": 543,
+      "line": 430,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:554:receive_frame",
-      "name": "k_uptime_get",
-      "line": 558,
+      "caller": "firmware/src/app/screen_panel.c:391:start_encoder",
+      "name": "irq_unlock",
+      "line": 432,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:567:update_link",
+      "caller": "firmware/src/app/screen_panel.c:436:update_keys",
+      "name": "BIT",
+      "line": 451,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:436:update_keys",
+      "name": "BIT",
+      "line": 475,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:436:update_keys",
+      "name": "BIT",
+      "line": 475,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:436:update_keys",
+      "name": "BIT",
+      "line": 479,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:436:update_keys",
+      "name": "BIT",
+      "line": 482,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:436:update_keys",
+      "name": "BIT",
+      "line": 485,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:436:update_keys",
+      "name": "LOG_WRN",
+      "line": 514,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:436:update_keys",
+      "name": "LOG_INF",
+      "line": 521,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:436:update_keys",
+      "name": "LOG_WRN",
+      "line": 531,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:542:update_inputs",
       "name": "k_uptime_get",
+      "line": 544,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:542:update_inputs",
+      "name": "atomic_get",
+      "line": 547,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:542:update_inputs",
+      "name": "BIT",
       "line": 571,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:567:update_link",
+      "caller": "firmware/src/app/screen_panel.c:542:update_inputs",
+      "name": "BIT",
+      "line": 576,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:542:update_inputs",
+      "name": "BIT",
+      "line": 577,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:542:update_inputs",
+      "name": "BIT",
+      "line": 577,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:542:update_inputs",
+      "name": "k_uptime_get",
+      "line": 578,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:542:update_inputs",
+      "name": "atomic_set",
+      "line": 580,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:591:receive_frame",
+      "name": "k_uptime_get",
+      "line": 595,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:604:update_link",
+      "name": "k_uptime_get",
+      "line": 608,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:604:update_link",
       "name": "LOG_INF",
-      "line": 599,
+      "line": 636,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:567:update_link",
+      "caller": "firmware/src/app/screen_panel.c:604:update_link",
       "name": "LOG_WRN",
-      "line": 616,
+      "line": 653,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:645:display_send",
+      "caller": "firmware/src/app/screen_panel.c:682:display_send",
       "name": "k_uptime_get",
-      "line": 652,
+      "line": 689,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:670:blocking_reason",
+      "caller": "firmware/src/app/screen_panel.c:707:blocking_reason",
       "name": "OUTPUT_REASON_BIT",
-      "line": 674,
+      "line": 711,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
       "name": "BIT",
-      "line": 685,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
-      "name": "BIT",
-      "line": 685,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
-      "name": "BIT",
-      "line": 690,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
-      "name": "k_uptime_get",
-      "line": 698,
-      "kind": "external_or_unknown"
-    },
-    {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
-      "name": "k_uptime_get",
       "line": 722,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
+      "name": "BIT",
+      "line": 722,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
+      "name": "BIT",
+      "line": 727,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
+      "name": "k_uptime_get",
+      "line": 757,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
+      "name": "BIT",
+      "line": 817,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
       "name": "OUTPUT_REASON_BIT",
-      "line": 780,
+      "line": 817,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
+      "name": "BIT",
+      "line": 818,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
       "name": "OUTPUT_REASON_BIT",
-      "line": 782,
+      "line": 818,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
+      "name": "OUTPUT_REASON_BIT",
+      "line": 819,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
+      "name": "OUTPUT_REASON_BIT",
+      "line": 821,
+      "kind": "external_or_unknown"
+    },
+    {
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
       "name": "k_uptime_get",
-      "line": 783,
+      "line": 822,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
       "name": "k_uptime_get",
-      "line": 785,
+      "line": 824,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
       "name": "k_uptime_get",
-      "line": 790,
+      "line": 829,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:682:snapshot",
+      "caller": "firmware/src/app/screen_panel.c:719:snapshot",
       "name": "k_uptime_get",
-      "line": 796,
+      "line": 835,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:801:refresh_display",
+      "caller": "firmware/src/app/screen_panel.c:840:refresh_display",
       "name": "ARRAY_SIZE",
-      "line": 812,
+      "line": 851,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
       "name": "LOG_ERR",
-      "line": 858,
+      "line": 897,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
       "name": "LOG_WRN",
-      "line": 867,
+      "line": 906,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
       "name": "LOG_ERR",
-      "line": 877,
+      "line": 916,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
       "name": "LOG_INF",
-      "line": 881,
+      "line": 920,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
       "name": "k_uptime_get",
-      "line": 898,
+      "line": 937,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
       "name": "k_uptime_get",
-      "line": 899,
+      "line": 938,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
       "name": "k_msleep",
-      "line": 907,
+      "line": 946,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/app/screen_panel.c:828:screen_panel_run",
+      "caller": "firmware/src/app/screen_panel.c:867:screen_panel_run",
       "name": "LOG_ERR",
-      "line": 926,
+      "line": 965,
       "kind": "external_or_unknown"
     },
     {
@@ -7976,147 +8291,147 @@
       "kind": "indirect"
     },
     {
-      "caller": "firmware/src/core/power.c:103:power_fail",
+      "caller": "firmware/src/core/power.c:119:power_fail",
       "name": "now",
-      "line": 107,
+      "line": 123,
       "kind": "indirect"
     },
     {
-      "caller": "firmware/src/core/power.c:103:power_fail",
+      "caller": "firmware/src/core/power.c:119:power_fail",
       "name": "mute",
-      "line": 108,
+      "line": 124,
       "kind": "indirect"
     },
     {
-      "caller": "firmware/src/core/power.c:103:power_fail",
+      "caller": "firmware/src/core/power.c:119:power_fail",
       "name": "select",
-      "line": 109,
+      "line": 125,
       "kind": "indirect"
     },
     {
-      "caller": "firmware/src/core/power.c:118:cancel",
+      "caller": "firmware/src/core/power.c:134:cancel",
       "name": "cancelled",
-      "line": 121,
+      "line": 137,
       "kind": "indirect"
     },
     {
-      "caller": "firmware/src/core/power.c:118:cancel",
+      "caller": "firmware/src/core/power.c:134:cancel",
       "name": "now",
-      "line": 122,
+      "line": 138,
       "kind": "indirect"
     },
     {
-      "caller": "firmware/src/core/power.c:126:select_output",
+      "caller": "firmware/src/core/power.c:142:select_output",
       "name": "select",
-      "line": 128,
+      "line": 144,
       "kind": "indirect"
     },
     {
-      "caller": "firmware/src/core/power.c:126:select_output",
+      "caller": "firmware/src/core/power.c:142:select_output",
       "name": "now",
-      "line": 133,
+      "line": 149,
       "kind": "indirect"
     },
     {
-      "caller": "firmware/src/core/power.c:138:begin",
+      "caller": "firmware/src/core/power.c:154:begin",
       "name": "cancelled",
-      "line": 143,
+      "line": 159,
       "kind": "indirect"
     },
     {
-      "caller": "firmware/src/core/power.c:138:begin",
+      "caller": "firmware/src/core/power.c:154:begin",
       "name": "now",
-      "line": 154,
+      "line": 171,
       "kind": "indirect"
     },
     {
-      "caller": "firmware/src/core/power.c:138:begin",
+      "caller": "firmware/src/core/power.c:154:begin",
       "name": "mute",
-      "line": 161,
+      "line": 178,
       "kind": "indirect"
     },
     {
-      "caller": "firmware/src/core/power.c:138:begin",
+      "caller": "firmware/src/core/power.c:154:begin",
       "name": "now",
-      "line": 163,
+      "line": 180,
       "kind": "indirect"
     },
     {
-      "caller": "firmware/src/core/power.c:178:power_stop",
+      "caller": "firmware/src/core/power.c:195:power_stop",
       "name": "mute",
-      "line": 183,
-      "kind": "indirect"
-    },
-    {
-      "caller": "firmware/src/core/power.c:178:power_stop",
-      "name": "now",
-      "line": 187,
-      "kind": "indirect"
-    },
-    {
-      "caller": "firmware/src/core/power.c:190:switch_range",
-      "name": "mute",
-      "line": 193,
-      "kind": "indirect"
-    },
-    {
-      "caller": "firmware/src/core/power.c:190:switch_range",
-      "name": "now",
       "line": 200,
       "kind": "indirect"
     },
     {
-      "caller": "firmware/src/core/power.c:19:root",
+      "caller": "firmware/src/core/power.c:195:power_stop",
+      "name": "now",
+      "line": 204,
+      "kind": "indirect"
+    },
+    {
+      "caller": "firmware/src/core/power.c:207:switch_range",
+      "name": "mute",
+      "line": 210,
+      "kind": "indirect"
+    },
+    {
+      "caller": "firmware/src/core/power.c:207:switch_range",
+      "name": "now",
+      "line": 218,
+      "kind": "indirect"
+    },
+    {
+      "caller": "firmware/src/core/power.c:20:root",
       "name": "UINT64_C",
-      "line": 21,
+      "line": 22,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/core/power.c:232:probe",
+      "caller": "firmware/src/core/power.c:275:probe",
       "name": "level",
-      "line": 301,
+      "line": 353,
       "kind": "indirect"
     },
     {
-      "caller": "firmware/src/core/power.c:232:probe",
+      "caller": "firmware/src/core/power.c:275:probe",
       "name": "now",
-      "line": 303,
+      "line": 355,
       "kind": "indirect"
     },
     {
-      "caller": "firmware/src/core/power.c:307:regulate",
+      "caller": "firmware/src/core/power.c:359:regulate",
       "name": "UINT64_C",
-      "line": 350,
+      "line": 410,
       "kind": "external_or_unknown"
     },
     {
-      "caller": "firmware/src/core/power.c:307:regulate",
+      "caller": "firmware/src/core/power.c:359:regulate",
       "name": "level",
-      "line": 360,
+      "line": 421,
       "kind": "indirect"
     },
     {
-      "caller": "firmware/src/core/power.c:307:regulate",
+      "caller": "firmware/src/core/power.c:359:regulate",
       "name": "now",
-      "line": 362,
+      "line": 423,
       "kind": "indirect"
     },
     {
-      "caller": "firmware/src/core/power.c:367:power_poll",
+      "caller": "firmware/src/core/power.c:428:power_poll",
       "name": "start",
-      "line": 442,
+      "line": 510,
       "kind": "indirect"
     },
     {
-      "caller": "firmware/src/core/power.c:367:power_poll",
+      "caller": "firmware/src/core/power.c:428:power_poll",
       "name": "now",
-      "line": 445,
+      "line": 513,
       "kind": "indirect"
     },
     {
-      "caller": "firmware/src/core/power.c:367:power_poll",
+      "caller": "firmware/src/core/power.c:428:power_poll",
       "name": "now",
-      "line": 446,
+      "line": 514,
       "kind": "indirect"
     },
     {
@@ -10642,13 +10957,13 @@
     {
       "caller": "firmware/src/ui/view.c:235:send_debug",
       "name": "strcpy",
-      "line": 245,
+      "line": 247,
       "kind": "external_or_unknown"
     },
     {
       "caller": "firmware/src/ui/view.c:235:send_debug",
       "name": "strcpy",
-      "line": 248,
+      "line": 251,
       "kind": "external_or_unknown"
     },
     {

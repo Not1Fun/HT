@@ -19,6 +19,8 @@ foreach(mode IN ITEMS output output_bench output_legacy)
   endif()
   foreach(case IN ITEMS current_output protection_origin automatic_interlocks automatic_range clear_fault clear_blocked clear_cancel clear_sample clear_io manual_range blocking_reasons startup_latch latch_failure latch_relay_failure stop_priority interlocks stale_ui sample_fault standby_sampling standby_board_fault init_failure
       sample_permission pending_sample_invalid first_window_grace
+      preflight_blank preflight_missing preflight_replay preflight_residual
+      preflight_expired preflight_door settle_loss auto_recheck door_pulse mixed_trip stop_door
       protection_race stop_in_flight relay_fault shutdown_output enclosure_interlocks door_recovery
       running_oc running_ov running_sensor_loss running_temperature running_ntc_failure
       running_enable_release protection_irq)
@@ -27,6 +29,7 @@ foreach(mode IN ITEMS output output_bench output_legacy)
 endforeach()
 target_compile_definitions(output_bench_tests PRIVATE CONFIG_HT_OUTPUT_BENCH=1)
 
-foreach(case IN ITEMS dac_one_volt debug_cycle debug_fault debug_disconnect dac_open_ntc dac_guards dac_relay_guard)
+foreach(case IN ITEMS dac_one_volt debug_cycle debug_fault debug_disconnect dac_open_ntc dac_guards dac_relay_guard
+    trial_missing trial_door trial_stop_door trial_stale)
   add_test(NAME output_bench_${case} COMMAND output_bench_tests ${case})
 endforeach()

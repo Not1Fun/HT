@@ -61,6 +61,7 @@ enum drs_battery drs_battery_state(const struct drs_snapshot *state, int64_t now
     if (!state || !state->valid || now < state->time_ms || now-state->time_ms >= 2000 ||
         !(state->system & (1u << 5)) || (state->system & (1u << 6)))
         return DRS_BATTERY_UNKNOWN;
-    /* CHG_STATUS: BTNC=bit11，充电/后备超时=bit12..15；不推算SOC。 */
-    return state->charge & 0xf800u ? DRS_BATTERY_ALARM : DRS_BATTERY_PRESENT;
+    /* CHG_STATUS 高字节 bit2 为温度补偿短路，bit3 为无电池，bit4..7 为超时。 */
+    const uint16_t alarm_mask = (1u << 10) | (1u << 11) | 0xf000u;
+    return (state->charge & alarm_mask) ? DRS_BATTERY_ALARM : DRS_BATTERY_PRESENT;
 }
